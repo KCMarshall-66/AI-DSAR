@@ -20,20 +20,20 @@ import { PageHeader } from '../shell/page-header';
     .empty {
       max-width: 28rem;
       margin: auto;
-      padding: var(--oc-spacing-8);
+      padding: var(--ui-spacing-8);
       text-align: center;
-      font-size: var(--oc-font-size-sm);
-      color: var(--oc-muted-foreground);
+      font-size: var(--ui-font-size-sm);
+      color: var(--ui-muted-foreground);
     }
     .title {
-      font-size: var(--oc-font-size-md);
-      font-weight: var(--oc-font-weight-emphasis);
-      color: var(--oc-foreground);
+      font-size: var(--ui-font-size-md);
+      font-weight: var(--ui-font-weight-emphasis);
+      color: var(--ui-foreground);
     }
     code {
-      padding: 0 var(--oc-spacing-1);
-      border-radius: var(--oc-control-radius-sm);
-      background: var(--oc-secondary);
+      padding: 0 var(--ui-spacing-1);
+      border-radius: var(--ui-control-radius-sm);
+      background: var(--ui-secondary);
     }
   `,
 })

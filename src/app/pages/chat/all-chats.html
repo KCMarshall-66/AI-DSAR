@@ -1,12 +1,12 @@
 <header class="head">
-  <oc-breadcrumbs [items]="breadcrumbs" (itemSelect)="onCrumb($event)" />
+  <ui-breadcrumbs [items]="breadcrumbs" (itemSelect)="onCrumb($event)" />
   <div class="title-row">
     <div>
       <h1>All chats</h1>
       <p>{{ summary() }}</p>
     </div>
-    <a oc-button variant="primary" routerLink="/chat">
-      <oc-icon slot="leading" name="pen-to-square" />
+    <a ui-button variant="primary" routerLink="/chat">
+      <ui-icon slot="leading" name="pen-to-square" />
       New chat
     </a>
   </div>
@@ -14,7 +14,7 @@
 
 <div class="body">
   <div class="toolbar">
-    <oc-input
+    <ui-input
       class="search"
       type="search"
       size="sm"
@@ -24,32 +24,32 @@
       [ngModel]="query()"
       (ngModelChange)="query.set($event ?? '')"
     >
-      <oc-icon slot="leading" name="magnifying-glass" />
-    </oc-input>
+      <ui-icon slot="leading" name="magnifying-glass" />
+    </ui-input>
 
-    <oc-toggle-button-group
+    <ui-toggle-button-group
       aria-label="Show"
       size="sm"
       [value]="[filter()]"
       (valueChange)="setFilter($event)"
     >
-      <button oc-toggle-button-group-item value="all">All</button>
-      <button oc-toggle-button-group-item value="new">New replies</button>
-      <button oc-toggle-button-group-item value="pinned">Pinned</button>
-    </oc-toggle-button-group>
+      <button ui-toggle-button-group-item value="all">All</button>
+      <button ui-toggle-button-group-item value="new">New replies</button>
+      <button ui-toggle-button-group-item value="pinned">Pinned</button>
+    </ui-toggle-button-group>
 
-    <button class="sort" oc-button variant="tertiary" size="sm" [ocMenuTrigger]="sortMenu">
-      <oc-icon slot="leading" name="arrow-up-wide-short" />
+    <button class="sort" ui-button variant="tertiary" size="sm" [uiMenuTrigger]="sortMenu">
+      <ui-icon slot="leading" name="arrow-up-wide-short" />
       {{ sortLabel() }}
     </button>
     <ng-template #sortMenu>
-      <oc-menu>
-        <div ocMenuRadioGroup [value]="sort()" (valueChange)="sort.set($any($event))">
+      <ui-menu>
+        <div uiMenuRadioGroup [value]="sort()" (valueChange)="sort.set($any($event))">
           @for (s of sorts; track s.value) {
-            <button oc-menu-item-radio [value]="s.value">{{ s.label }}</button>
+            <button ui-menu-item-radio [value]="s.value">{{ s.label }}</button>
           }
         </div>
-      </oc-menu>
+      </ui-menu>
     </ng-template>
   </div>
 
@@ -60,42 +60,42 @@
           <a class="row-link" [routerLink]="linkFor(c)">
             <span class="row-title">
               @if (c.pinned) {
-                <oc-icon name="thumbtack" size="xs" />
+                <ui-icon name="thumbtack" size="xs" />
                 <span class="visually-hidden">Pinned:</span>
               }
               {{ c.title }}
               @if (c.newReply) {
-                <oc-badge size="sm" color="success">New reply</oc-badge>
+                <ui-badge size="sm" color="success">New reply</ui-badge>
               }
             </span>
             <span class="row-prompt">{{ c.prompt }}</span>
           </a>
-          <oc-tag class="artifact" size="sm">
-            <oc-icon [name]="c.artifact.icon" size="xs" />
+          <ui-tag class="artifact" size="sm">
+            <ui-icon [name]="c.artifact.icon" size="xs" />
             {{ c.artifact.label }}
-          </oc-tag>
+          </ui-tag>
           <span class="time">{{ c.lastActivity }}</span>
           <button
             class="more"
-            oc-icon-button
+            ui-icon-button
             variant="tertiary"
             size="sm"
             [label]="'More actions for ' + c.title"
-            [ocMenuTrigger]="rowMenu"
+            [uiMenuTrigger]="rowMenu"
           >
-            <oc-icon name="ellipsis" />
+            <ui-icon name="ellipsis" />
           </button>
           <ng-template #rowMenu>
-            <oc-menu>
-              <button oc-menu-item (click)="togglePin(c)">
-                <oc-icon slot="leading" name="thumbtack" />
+            <ui-menu>
+              <button ui-menu-item (click)="togglePin(c)">
+                <ui-icon slot="leading" name="thumbtack" />
                 {{ c.pinned ? 'Unpin' : 'Pin' }}
               </button>
-              <button oc-menu-item (click)="remove(c)">
-                <oc-icon slot="leading" name="trash-can" />
+              <button ui-menu-item (click)="remove(c)">
+                <ui-icon slot="leading" name="trash-can" />
                 Delete
               </button>
-            </oc-menu>
+            </ui-menu>
           </ng-template>
         </li>
       }

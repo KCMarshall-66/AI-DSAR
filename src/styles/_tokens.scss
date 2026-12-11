@@ -1,0 +1,137 @@
+// Design tokens for the in-repo UI kit (src/app/ui). Every screen styles with these --ui-*
+// custom properties only. Change the brand colours here: --ui-primary and the --ui-accent pair.
+@mixin light {
+  color-scheme: light;
+
+  // Surfaces and text
+  --ui-background: #ffffff;
+  --ui-foreground: #0f172a;
+  --ui-card: #ffffff;
+  --ui-muted: #1e293b;
+  --ui-muted-foreground: #64748b;
+  --ui-secondary: #f1f5f9;
+  --ui-secondary-light-hover: #f8fafc;
+  --ui-secondary-hover: #e2e8f0;
+  --ui-border: #e2e8f0;
+  --ui-border-strong: #cbd5e1;
+  --ui-border-popover: #e2e8f0;
+  --ui-item-hover: #f1f5f9;
+  --ui-item-active: #e0e7ff;
+  --ui-ring: #6366f1;
+
+  // Brand
+  --ui-primary: #4338ca;
+  --ui-primary-hover: #3730a3;
+  --ui-primary-foreground: #ffffff;
+  --ui-accent: #6d28d9;
+  --ui-accent-foreground: #ffffff;
+  --ui-accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --ui-accent-gradient-hover: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+  --ui-accent-subtle: #ede9fe;
+
+  // Status
+  --ui-destructive: #dc2626;
+  --ui-destructive-subtle: #fee2e2;
+  --ui-destructive-strong: #991b1b;
+  --ui-success: #16a34a;
+  --ui-success-subtle: #dcfce7;
+  --ui-success-strong: #166534;
+  --ui-success-foreground: #ffffff;
+  --ui-warning: #d97706;
+  --ui-warning-subtle: #fef3c7;
+  --ui-warning-strong: #92400e;
+  --ui-info: #2563eb;
+  --ui-info-subtle: #dbeafe;
+  --ui-info-strong: #1e40af;
+
+  // Data visualisation and request types
+  --ui-supportive-blue: #3b82f6;
+  --ui-supportive-pink: #ec4899;
+  --ui-supportive-yellow: #eab308;
+  --ui-supportive-purple: #8b5cf6;
+  --ui-supportive-teal: #14b8a6;
+  --ui-supportive-orange: #f97316;
+  --ui-supportive-green: #22c55e;
+  --ui-supportive-grey: #94a3b8;
+
+  // Elevation
+  --ui-shadow-raised: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
+  --ui-shadow-floating: 0 10px 30px rgb(15 23 42 / 0.12), 0 2px 6px rgb(15 23 42 / 0.08);
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --ui-background: #0f172a;
+  --ui-foreground: #f1f5f9;
+  --ui-card: #1e293b;
+  --ui-muted: #334155;
+  --ui-muted-foreground: #94a3b8;
+  --ui-secondary: #1e293b;
+  --ui-secondary-light-hover: #1e293b;
+  --ui-secondary-hover: #334155;
+  --ui-border: #334155;
+  --ui-border-strong: #475569;
+  --ui-border-popover: #1e293b;
+  --ui-item-hover: #1e293b;
+  --ui-item-active: #312e81;
+  --ui-ring: #818cf8;
+  --ui-primary: #6366f1;
+  --ui-primary-hover: #818cf8;
+  --ui-accent-subtle: #2e1065;
+}
+
+@mixin scale {
+  // Type
+  --ui-font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --ui-font-size-xs: 0.75rem;
+  --ui-font-size-sm: 0.8125rem;
+  --ui-font-size-md: 0.875rem;
+  --ui-font-size-lg: 1rem;
+  --ui-font-size-xl: 1.25rem;
+  --ui-font-size-2xl: 1.5rem;
+  --ui-font-size-3xl: 1.875rem;
+  --ui-font-weight-default: 400;
+  --ui-font-weight-emphasis: 600;
+  --ui-line-height-tight: 1.25;
+  --ui-line-height-default: 1.5;
+  --ui-line-height-relaxed: 1.6;
+
+  // Spacing
+  --ui-spacing-1: 4px;
+  --ui-spacing-2: 8px;
+  --ui-spacing-3: 12px;
+  --ui-spacing-4: 16px;
+  --ui-spacing-5: 20px;
+  --ui-spacing-6: 24px;
+  --ui-spacing-8: 32px;
+  --ui-spacing-layout-xs: 6px;
+
+  // Controls and containers
+  --ui-control-padding-x-md: 10px;
+  --ui-control-padding-x-lg: 14px;
+  --ui-control-gap-lg: 8px;
+  --ui-control-radius-sm: 4px;
+  --ui-control-radius-md: 6px;
+  --ui-control-radius-full: 999px;
+  --ui-container-padding-sm: 8px;
+  --ui-container-padding-md: 12px;
+  --ui-container-border-width: 1px;
+  --ui-containers-radius-level-2: 10px;
+}
+
+@mixin base {
+  @include scale;
+  @include light;
+  font-family: var(--ui-font-family);
+  font-size: var(--ui-font-size-md);
+  line-height: var(--ui-line-height-default);
+  color: var(--ui-foreground);
+  background: var(--ui-background);
+  -webkit-font-smoothing: antialiased;
+
+  [data-mode='dark'] {
+    @include dark;
+    color: var(--ui-foreground);
+  }
+}

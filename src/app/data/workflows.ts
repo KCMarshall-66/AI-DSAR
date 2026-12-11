@@ -1,13 +1,12 @@
-// Setup › Workflows (/setup/workflows): the workflows requests move through. Laid out like the
-// OneTrust DSAR Workflows list (qa.1trust.app/dsar/workflows). The regulation templates and the
-// two hand-built drafts are fixed; the Privacy Agent's drafts are added by AgentWorkflows
+// Setup › Workflows (/setup/workflows): the workflows requests move through. Laid out like an
+// enterprise DSAR workflow list. The regulation templates and the two hand-built drafts are fixed; the Privacy Agent's drafts are added by AgentWorkflows
 // (src/app/data/agent-workflows.ts) once setup finishes. Everything here is fictional.
 
 import type { RequestType } from './workflow-draft';
 
 export type WorkflowStatus = 'Draft' | 'Activated' | 'Deactivated';
 
-/** Who created or last changed a workflow. `null` is OneTrust (a shipped template). */
+/** Who created or last changed a workflow. `null` is a shipped template. */
 export interface WorkflowPerson {
   name: string;
   email: string;
@@ -42,7 +41,7 @@ const DEV: WorkflowPerson = {
   initials: 'DP',
 };
 
-/** Shipped regulation templates (created by OneTrust) and two hand-built drafts. */
+/** Shipped regulation templates (shipped with the product) and two hand-built drafts. */
 export const WORKFLOWS: readonly Workflow[] = [
   wf('access-manual', 'Access Workflow', 'Draft', '2025-08-04T15:49', AMARA, AMARA),
   wf('access-manual-2', 'Access Workflow 2', 'Draft', '2025-04-03T10:44', DEV, DEV),

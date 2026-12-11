@@ -6,28 +6,28 @@
   box-sizing: border-box;
   max-width: 760px;
   margin: 0 auto;
-  padding: calc(var(--oc-spacing-8) * 2) var(--oc-spacing-5) var(--oc-spacing-8);
+  padding: calc(var(--ui-spacing-8) * 2) var(--ui-spacing-5) var(--ui-spacing-8);
 }
 
 .greeting {
-  margin: 0 0 var(--oc-spacing-6);
-  font-size: var(--oc-font-size-3xl);
-  font-weight: var(--oc-font-weight-emphasis);
+  margin: 0 0 var(--ui-spacing-6);
+  font-size: var(--ui-font-size-3xl);
+  font-weight: var(--ui-font-weight-emphasis);
   text-align: center;
 }
 
 // ---- Composer --------------------------------------------------------------------------------
 
 // The thread only provides context for the composer and suggestion chips; it isn't a conversation.
-oc-assistant-thread.ask {
+ui-assistant-thread.ask {
   display: block;
   height: auto;
 }
 
-.composer-card oc-assistant-composer {
+.composer-card ui-assistant-composer {
   display: block;
   position: relative;
-  box-shadow: var(--oc-shadow-raised);
+  box-shadow: var(--ui-shadow-raised);
 }
 
 
@@ -35,16 +35,16 @@ oc-assistant-thread.ask {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--oc-spacing-2);
-  margin-top: var(--oc-spacing-5);
+  gap: var(--ui-spacing-2);
+  margin-top: var(--ui-spacing-5);
 
   // The main action: finish the Privacy Agent setup.
   .main {
-    border-color: var(--oc-accent);
-    color: var(--oc-accent);
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
 
-    oc-icon {
-      color: var(--oc-accent);
+    ui-icon {
+      color: var(--ui-accent);
     }
   }
 }
@@ -53,23 +53,23 @@ oc-assistant-thread.ask {
 
 .work {
   display: block;
-  margin-top: calc(var(--oc-spacing-8) * 2);
+  margin-top: calc(var(--ui-spacing-8) * 2);
 
-  oc-badge {
-    margin-left: var(--oc-spacing-1);
+  ui-badge {
+    margin-left: var(--ui-spacing-1);
   }
 }
 
 .intro {
-  margin: var(--oc-spacing-4) 0 var(--oc-spacing-3);
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-sm);
+  margin: var(--ui-spacing-4) 0 var(--ui-spacing-3);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-sm);
 }
 
 .cards {
   display: flex;
   flex-direction: column;
-  gap: var(--oc-spacing-3);
+  gap: var(--ui-spacing-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -77,19 +77,19 @@ oc-assistant-thread.ask {
 
 .card {
   display: flex;
-  gap: var(--oc-spacing-3);
-  padding: var(--oc-spacing-4);
-  border: var(--oc-container-border-width) solid var(--oc-border);
-  border-radius: var(--oc-containers-radius-level-2);
-  background: var(--oc-card);
+  gap: var(--ui-spacing-3);
+  padding: var(--ui-spacing-4);
+  border: var(--ui-container-border-width) solid var(--ui-border);
+  border-radius: var(--ui-containers-radius-level-2);
+  background: var(--ui-card);
 
   &.primary {
-    border-color: var(--oc-accent);
-    box-shadow: var(--oc-shadow-raised);
+    border-color: var(--ui-accent);
+    box-shadow: var(--ui-shadow-raised);
 
     .card-icon {
-      border-color: var(--oc-accent);
-      color: var(--oc-accent);
+      border-color: var(--ui-accent);
+      color: var(--ui-accent);
     }
   }
 }
@@ -100,9 +100,9 @@ oc-assistant-thread.ask {
   place-items: center;
   width: 32px;
   height: 32px;
-  border: var(--oc-container-border-width) solid var(--oc-border);
-  border-radius: var(--oc-control-radius-md);
-  color: var(--oc-muted-foreground);
+  border: var(--ui-container-border-width) solid var(--ui-border);
+  border-radius: var(--ui-control-radius-md);
+  color: var(--ui-muted-foreground);
 }
 
 .card-body {
@@ -113,31 +113,31 @@ oc-assistant-thread.ask {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--oc-spacing-2);
+    gap: var(--ui-spacing-2);
     margin: 0;
-    font-size: var(--oc-font-size-md);
-    font-weight: var(--oc-font-weight-emphasis);
+    font-size: var(--ui-font-size-md);
+    font-weight: var(--ui-font-weight-emphasis);
   }
 
   p {
-    margin: var(--oc-spacing-1) 0 0;
-    color: var(--oc-muted-foreground);
-    font-size: var(--oc-font-size-sm);
+    margin: var(--ui-spacing-1) 0 0;
+    color: var(--ui-muted-foreground);
+    font-size: var(--ui-font-size-sm);
   }
 }
 
 .card-meta {
   display: flex;
   align-items: center;
-  gap: var(--oc-spacing-4);
-  margin-top: var(--oc-spacing-3);
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-xs);
+  gap: var(--ui-spacing-4);
+  margin-top: var(--ui-spacing-3);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-xs);
 
   .wait {
     display: inline-flex;
     align-items: center;
-    gap: var(--oc-spacing-1);
+    gap: var(--ui-spacing-1);
   }
 
   > :last-child {
@@ -148,10 +148,10 @@ oc-assistant-thread.ask {
 .card-action {
   display: inline-flex;
   align-items: center;
-  gap: var(--oc-spacing-1);
-  color: var(--oc-foreground);
-  font-size: var(--oc-font-size-sm);
-  font-weight: var(--oc-font-weight-emphasis);
+  gap: var(--ui-spacing-1);
+  color: var(--ui-foreground);
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-emphasis);
   text-decoration: none;
 
   &:hover {
@@ -162,12 +162,12 @@ oc-assistant-thread.ask {
 .progress {
   display: flex;
   align-items: center;
-  gap: var(--oc-spacing-3);
-  margin-top: var(--oc-spacing-3);
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-xs);
+  gap: var(--ui-spacing-3);
+  margin-top: var(--ui-spacing-3);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-xs);
 
-  oc-progress {
+  ui-progress {
     flex: 1;
   }
 }
@@ -176,10 +176,10 @@ oc-assistant-thread.ask {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--oc-spacing-3);
-  margin-top: var(--oc-spacing-4);
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-sm);
+  gap: var(--ui-spacing-3);
+  margin-top: var(--ui-spacing-4);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-sm);
 }
 
 // ---- Timeline (Privacy Agent handled) ------------------------------------------------------
@@ -192,9 +192,9 @@ oc-assistant-thread.ask {
   li {
     display: grid;
     grid-template-columns: 72px 12px 1fr;
-    gap: var(--oc-spacing-4);
+    gap: var(--ui-spacing-4);
     position: relative;
-    padding-bottom: var(--oc-spacing-6);
+    padding-bottom: var(--ui-spacing-6);
 
     // The connecting line between dots.
     &:not(:last-child)::before {
@@ -202,17 +202,17 @@ oc-assistant-thread.ask {
       position: absolute;
       top: 16px;
       bottom: 0;
-      left: calc(72px + var(--oc-spacing-4) + 5px);
+      left: calc(72px + var(--ui-spacing-4) + 5px);
       width: 2px;
-      background: var(--oc-border);
+      background: var(--ui-border);
     }
   }
 
   .time {
     padding-top: 2px;
-    color: var(--oc-muted-foreground);
+    color: var(--ui-muted-foreground);
     font-variant-numeric: tabular-nums;
-    font-size: var(--oc-font-size-xs);
+    font-size: var(--ui-font-size-xs);
     text-align: right;
   }
 
@@ -220,25 +220,25 @@ oc-assistant-thread.ask {
     width: 10px;
     height: 10px;
     margin-top: 4px;
-    border: 2px solid var(--oc-success);
-    border-radius: var(--oc-control-radius-full);
-    background: var(--oc-success);
+    border: 2px solid var(--ui-success);
+    border-radius: var(--ui-control-radius-full);
+    background: var(--ui-success);
   }
 
   .review .dot {
-    border-color: var(--oc-supportive-orange);
-    background: var(--oc-background);
+    border-color: var(--ui-supportive-orange);
+    background: var(--ui-background);
   }
 
   h3 {
     margin: 0;
-    font-size: var(--oc-font-size-md);
-    font-weight: var(--oc-font-weight-emphasis);
+    font-size: var(--ui-font-size-md);
+    font-weight: var(--ui-font-weight-emphasis);
   }
 
   p {
-    margin: var(--oc-spacing-1) 0 var(--oc-spacing-2);
-    color: var(--oc-muted-foreground);
-    font-size: var(--oc-font-size-sm);
+    margin: var(--ui-spacing-1) 0 var(--ui-spacing-2);
+    color: var(--ui-muted-foreground);
+    font-size: var(--ui-font-size-sm);
   }
 }

@@ -1,87 +1,87 @@
 <div class="page">
   <h1 class="greeting">{{ greeting }}</h1>
 
-  <oc-assistant-thread class="ask" [label]="'Ask the ' + agentName">
+  <ui-assistant-thread class="ask" [label]="'Ask the ' + agentName">
     <div class="composer-card">
-      <oc-assistant-composer [label]="'Message the ' + agentName" (send)="onSend($event)">
+      <ui-assistant-composer [label]="'Message the ' + agentName" (send)="onSend($event)">
         <textarea
           #promptInput
-          oc-textarea
-          ocAssistantInput
+          ui-textarea
+          uiAssistantInput
           rows="2"
           [attr.aria-label]="'Ask the ' + agentName"
           [placeholder]="placeholder()"
         ></textarea>
-        <div oc-assistant-actions>
-          <button oc-icon-button variant="tertiary" size="sm" label="Add files">
-            <oc-icon name="plus" />
+        <div ui-assistant-actions>
+          <button ui-icon-button variant="tertiary" size="sm" label="Add files">
+            <ui-icon name="plus" />
           </button>
           <span slot="end">
-            <button oc-icon-button ocAssistantSubmit variant="primary" size="sm" label="Send">
-              <oc-icon name="arrow-up" />
+            <button ui-icon-button uiAssistantSubmit variant="primary" size="sm" label="Send">
+              <ui-icon name="arrow-up" />
             </button>
           </span>
         </div>
-      </oc-assistant-composer>
+      </ui-assistant-composer>
     </div>
 
     <div class="shortcuts" role="group" aria-label="Shortcuts">
       @for (s of shortcuts; track s.label; let first = $first) {
         <button
-          oc-assistant-suggestion
+          ui-assistant-suggestion
           [class.main]="first"
           [suggestion]="s.label"
           [setPromptOnClick]="!s.link && !s.prompt"
           (click)="openShortcut(s)"
         >
           @if (first) {
-            <oc-icon name="ai-sparkles" size="sm" />
+            <ui-icon name="ai-sparkles" size="sm" />
           }
           {{ s.label }}
         </button>
       }
     </div>
-  </oc-assistant-thread>
+  </ui-assistant-thread>
 
-  <oc-tabs class="work" [(value)]="tab">
-    <oc-tab-list aria-label="Your work">
-      <button oc-tab-button value="priority">
-        High priority tasks <oc-badge size="sm">{{ taskTotal }}</oc-badge>
+  <ui-tabs class="work" [(value)]="tab">
+    <ui-tab-list aria-label="Your work">
+      <button ui-tab-button value="priority">
+        High priority tasks <ui-badge size="sm">{{ taskTotal }}</ui-badge>
       </button>
-      <button oc-tab-button value="open">
-        You left open <oc-badge size="sm">{{ openItems.length }}</oc-badge>
+      <button ui-tab-button value="open">
+        You left open <ui-badge size="sm">{{ openItems.length }}</ui-badge>
       </button>
-      <button oc-tab-button value="handled">
-        {{ agentName }} handled <oc-badge size="sm">{{ handled.length }}</oc-badge>
+      <button ui-tab-button value="handled">
+        {{ agentName }} handled <ui-badge size="sm">{{ handled.length }}</ui-badge>
       </button>
-    </oc-tab-list>
+    </ui-tab-list>
 
-    <oc-tab-panel value="priority">
+    <ui-tab-panel value="priority">
       <p class="intro">A few decisions that keep requests moving.</p>
       <ul class="cards">
         @for (t of tasks(); track t.title) {
           <li class="card" [class.primary]="t.primary">
-            <span class="card-icon"><oc-icon [name]="t.icon" size="sm" /></span>
+            <span class="card-icon"><ui-icon [name]="t.icon" size="sm" /></span>
             <div class="card-body">
               <h3>
                 {{ t.title }}
-                <oc-badge size="sm" [color]="t.priority === 'high' ? 'destructive' : 'warning'">
-                  <oc-icon name="triangle-exclamation" size="xs" />
+                <ui-badge size="sm" [color]="t.priority === 'high' ? 'destructive' : 'warning'">
+                  <ui-icon name="triangle-exclamation" size="xs" />
                   {{ t.priority === 'high' ? 'High' : 'Medium' }}
-                </oc-badge>
+                </ui-badge>
               </h3>
               <p>{{ t.body }}</p>
               <div class="card-meta">
                 <span>{{ t.kind }}</span>
-                <span class="wait"><oc-icon name="clock-nine" size="xs" /> {{ t.waiting }}</span>
+                <span class="wait"><ui-icon name="clock-nine" size="xs" /> {{ t.waiting }}</span>
                 @if (t.primary) {
-                  <a oc-button variant="accent" size="sm" [routerLink]="t.link">
-                    <oc-icon slot="leading" name="ai-sparkles" />
+                  <a ui-button variant="accent" size="sm" [routerLink]="t.link">
+                    <ui-icon slot="leading" name="ai-sparkles" />
                     {{ t.action }}
                   </a>
                 } @else {
                   <a class="card-action" [routerLink]="t.link">
-                    {{ t.action }} <oc-icon name="arrow-right" size="xs" />
+                    {{ t.action }} <ui-icon name="arrow-right" size="xs" />
                   </a>
                 }
               </div>
@@ -92,47 +92,47 @@
       <div class="more">
         <span>Showing {{ tasks().length }} of {{ taskTotal }}</span>
         @if (taskTotal > tasks().length) {
-          <button oc-button variant="tertiary" size="sm" (click)="showAllTasks.set(true)">
+          <button ui-button variant="tertiary" size="sm" (click)="showAllTasks.set(true)">
             View all {{ taskTotal }}
           </button>
         }
       </div>
-    </oc-tab-panel>
+    </ui-tab-panel>
 
-    <oc-tab-panel value="open">
+    <ui-tab-panel value="open">
       <p class="intro">Your context is saved. Pick up right where you stopped.</p>
       <ul class="cards">
         @for (o of openItems; track o.title) {
           <li class="card">
-            <span class="card-icon"><oc-icon [name]="o.icon" size="sm" /></span>
+            <span class="card-icon"><ui-icon [name]="o.icon" size="sm" /></span>
             <div class="card-body">
               <h3>
                 {{ o.title }}
-                <oc-badge size="sm" [color]="openState[o.state].color">
+                <ui-badge size="sm" [color]="openState[o.state].color">
                   {{ openState[o.state].label }}
-                </oc-badge>
+                </ui-badge>
               </h3>
               <p>{{ o.body }}</p>
               @if (o.progress !== undefined) {
                 <div class="progress">
-                  <oc-progress size="sm" [value]="o.progress" [label]="o.title + ' progress'" />
+                  <ui-progress size="sm" [value]="o.progress" [label]="o.title + ' progress'" />
                   <span>{{ o.progress }}% ready</span>
                 </div>
               }
               <div class="card-meta">
                 <span>{{ o.kind }}</span>
-                <span class="wait"><oc-icon name="circle-check" size="xs" /> {{ o.ready }}</span>
+                <span class="wait"><ui-icon name="circle-check" size="xs" /> {{ o.ready }}</span>
                 <a class="card-action" [routerLink]="o.link">
-                  Continue <oc-icon name="arrow-right" size="xs" />
+                  Continue <ui-icon name="arrow-right" size="xs" />
                 </a>
               </div>
             </div>
           </li>
         }
       </ul>
-    </oc-tab-panel>
+    </ui-tab-panel>
 
-    <oc-tab-panel value="handled">
+    <ui-tab-panel value="handled">
       <p class="intro">Work moved forward while you were away.</p>
       <ol class="timeline">
         @for (e of handled; track e.title) {
@@ -146,15 +146,15 @@
               <h3>{{ e.title }}</h3>
               <p>{{ e.detail }}</p>
               @if (e.link) {
-                <a oc-button variant="secondary" size="sm" [routerLink]="e.link">
+                <a ui-button variant="secondary" size="sm" [routerLink]="e.link">
                   Decide now
-                  <oc-icon slot="trailing" name="arrow-right" />
+                  <ui-icon slot="trailing" name="arrow-right" />
                 </a>
               }
             </div>
           </li>
         }
       </ol>
-    </oc-tab-panel>
-  </oc-tabs>
+    </ui-tab-panel>
+  </ui-tabs>
 </div>

@@ -1,21 +1,23 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { OcAvatar } from '@onetrust/onecore/avatar';
-import { OcButton } from '@onetrust/onecore/button';
-import { OcIcon } from '@onetrust/onecore/icon';
-import { OcIconButton } from '@onetrust/onecore/icon-button';
+import {
+  UiAvatar,
+  UiButton,
+  UiIcon,
+  UiIconButton,
+} from '@ui';
 import { filter } from 'rxjs';
 import { CHAT_THREADS } from '../data/chats';
+import { BRAND } from '../brand';
 import { SIGNED_IN_USER, TENANT } from '../data/meridian';
 import { MODULE_LINKS, WORKSPACE_LINKS } from './nav';
 
-// OneTrust application chrome: the dark left navigation and the tenant top bar. OneCore has no
-// side nav or app bar, so both are native HTML styled with --oc-* tokens. The sidebar renders in
-// OneCore dark mode (data-mode="dark"), so its tokens resolve to their dark values.
+// Application chrome: the dark left navigation and the tenant top bar, native HTML styled with
+// --ui-* tokens. The sidebar sets data-mode="dark", so its tokens resolve to their dark values.
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, OcAvatar, OcButton, OcIcon, OcIconButton],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, UiAvatar, UiButton, UiIcon, UiIconButton],
   templateUrl: './app-shell.html',
   styleUrl: './app-shell.scss',
 })
@@ -25,6 +27,7 @@ export class AppShell {
   protected readonly chats = CHAT_THREADS;
   protected readonly user = SIGNED_IN_USER;
   protected readonly tenant = TENANT;
+  protected readonly brand = BRAND;
 
   /** Icon-only sidebar, toggled from the header button. */
   protected readonly collapsed = signal(false);

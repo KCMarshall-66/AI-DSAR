@@ -2,16 +2,16 @@
 
 Source: https://dsr-trustweek-demo-v3.vercel.app (v0 / Next.js, "Meridian Brands — Privacy Rights").
 Captured 2026-11-05 from the live deploy. The v0 source code was not available, so this is the
-screen-by-screen map and copy used to rebuild the demo in OneCore.
+screen-by-screen map and copy used to rebuild the demo in Angular.
 
 The demo is a scripted TrustWeek story driven by a bottom "Prototype guide" strip of 41 steps
 (arrow keys navigate). Persona: Amara (privacy lead, Meridian Brands). Data subject: Marcus Bell.
 
 ## App chrome
 
-OneTrust shell: dark left sidebar "Privacy Rights Automation" (Dashboard, Reports, Subtasks, Setup ›,
+App shell: dark left sidebar "Privacy Rights Automation" (Dashboard, Reports, Subtasks, Setup ›,
 Settings) and a top bar (Meridian Brands, search, "Ask Copilot", notifications, "Privacy Group"
-org switcher, settings, avatar AR, help). The /intake page has no OneTrust chrome: it is the
+org switcher, settings, avatar AR, help). The /intake page has no app chrome: it is the
 requester-facing, brand-styled page (Northwind Outfitters).
 
 ## Step map
@@ -293,8 +293,8 @@ yesterday · 7 days · 30 days.
 
 - Free-click prototype: no "Prototype guide" step strip. Screens are navigated normally and the
   agent's scripted turns play on click.
-- /intake: OneCore components with `--oc-*` colour and font tokens overridden on that page so it
+- /intake: UI kit components with `--ui-*` colour and font tokens overridden on that page so it
   reads as Northwind Outfitters.
 - /report: reuse the v0 page images, copied to `public/report-pages/page-1.png` … `page-9.png`.
-- Build order: OneTrust shell + Act 1 Setup first (landing, Privacy Agent conversation), then the
+- Build order: app shell + Act 1 Setup first (landing, Privacy Agent conversation), then the
   flow chart and generated workflows, intake, request detail, subtask, redaction, report, dashboard.

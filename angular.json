@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ai-dsar-onecore": {
+    "ai-dsar": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -30,6 +30,8 @@
               }
             ],
             "styles": [
+              "@fontsource-variable/inter/index.css",
+              "@angular/cdk/overlay-prebuilt.css",
               "src/styles.scss"
             ]
           },
@@ -61,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ai-dsar-onecore:build:production"
+              "buildTarget": "ai-dsar:build:production"
             },
             "development": {
-              "buildTarget": "ai-dsar-onecore:build:development"
+              "buildTarget": "ai-dsar:build:development"
             }
           },
           "defaultConfiguration": "development"

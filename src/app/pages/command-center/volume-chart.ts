@@ -1,13 +1,13 @@
 import { Component, computed, input, signal } from '@angular/core';
-import { OcButton } from '@onetrust/onecore/button';
+import { UiButton } from '@ui';
 import { type MonthVolume, TYPE_SERIES, type RequestType } from '../../data/command-center';
 
 /** Fixed colour per request type (validated for colour-blind separation in this order). */
 export const TYPE_COLORS: Record<RequestType, string> = {
-  Access: 'var(--oc-supportive-blue)',
-  Deletion: 'var(--oc-supportive-pink)',
-  'Opt-out': 'var(--oc-supportive-yellow)',
-  Correction: 'var(--oc-supportive-purple)',
+  Access: 'var(--ui-supportive-blue)',
+  Deletion: 'var(--ui-supportive-pink)',
+  'Opt-out': 'var(--ui-supportive-yellow)',
+  Correction: 'var(--ui-supportive-purple)',
 };
 
 interface Hover {
@@ -23,7 +23,7 @@ interface Hover {
 // between segments, a rounded top, a legend, a hover tooltip per segment, and a table view.
 @Component({
   selector: 'app-volume-chart',
-  imports: [OcButton],
+  imports: [UiButton],
   template: `
     <div class="head">
       <ul class="legend" aria-label="Request types">
@@ -31,7 +31,7 @@ interface Hover {
           <li><span class="swatch" [style.background]="colors[t]"></span>{{ t }}</li>
         }
       </ul>
-      <button oc-button variant="tertiary" size="sm" (click)="asTable.set(!asTable())">
+      <button ui-button variant="tertiary" size="sm" (click)="asTable.set(!asTable())">
         {{ asTable() ? 'Show chart' : 'Show table' }}
       </button>
     </div>

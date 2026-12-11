@@ -39,7 +39,7 @@ export interface BarListItem {
     ul {
       display: flex;
       flex-direction: column;
-      gap: var(--oc-spacing-3);
+      gap: var(--ui-spacing-3);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -48,29 +48,29 @@ export interface BarListItem {
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
-      gap: var(--oc-spacing-1) var(--oc-spacing-3);
-      font-size: var(--oc-font-size-sm);
+      gap: var(--ui-spacing-1) var(--ui-spacing-3);
+      font-size: var(--ui-font-size-sm);
     }
     .name {
       grid-column: 1 / -1;
-      color: var(--oc-foreground);
+      color: var(--ui-foreground);
     }
     .track {
       height: 8px;
-      border-radius: var(--oc-control-radius-full);
-      background: var(--oc-secondary);
+      border-radius: var(--ui-control-radius-full);
+      background: var(--ui-secondary);
     }
     .fill {
       display: block;
       height: 100%;
       min-width: 4px;
-      border-radius: var(--oc-control-radius-full);
+      border-radius: var(--ui-control-radius-full);
     }
     .value {
       min-width: 2.5em;
-      color: var(--oc-foreground);
+      color: var(--ui-foreground);
       font-variant-numeric: tabular-nums;
-      font-weight: var(--oc-font-weight-emphasis);
+      font-weight: var(--ui-font-weight-emphasis);
       text-align: right;
     }
   `,
@@ -78,7 +78,7 @@ export interface BarListItem {
 export class BarList {
   readonly items = input.required<readonly BarListItem[]>();
   readonly label = input.required<string>();
-  readonly color = input('var(--oc-supportive-blue)');
+  readonly color = input('var(--ui-supportive-blue)');
 
   protected readonly rows = computed(() => {
     const max = Math.max(...this.items().map((i) => i.value), 1);

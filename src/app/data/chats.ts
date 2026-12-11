@@ -1,4 +1,4 @@
-import type { OcIconName } from '@onetrust/onecore/icon';
+import { type UiIconName } from '@ui';
 
 // Chats with the Privacy Agent in the Privacy Rights: DSAR module. They feed the All chats page
 // (/chats) and the recent threads in the Chat menu. Requests and people match
@@ -6,7 +6,7 @@ import type { OcIconName } from '@onetrust/onecore/icon';
 
 export interface ChatArtifact {
   label: string;
-  icon: OcIconName;
+  icon: UiIconName;
 }
 
 export interface ChatRecord {

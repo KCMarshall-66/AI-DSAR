@@ -7,10 +7,10 @@
 
 .crumbs {
   margin: 0;
-  font-size: var(--oc-font-size-sm);
+  font-size: var(--ui-font-size-sm);
 
   a {
-    color: var(--oc-foreground);
+    color: var(--ui-foreground);
     text-underline-offset: 2px;
   }
 }
@@ -29,7 +29,7 @@
   position: relative;
   flex: 0 0 var(--chat-share);
   min-width: 320px;
-  padding: 0 var(--oc-spacing-4) var(--oc-spacing-4);
+  padding: 0 var(--ui-spacing-4) var(--ui-spacing-4);
 }
 
 .draft {
@@ -41,13 +41,13 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--oc-spacing-5) 0;
+  padding: var(--ui-spacing-5) 0;
 }
 
 .turns {
   display: flex;
   flex-direction: column;
-  gap: var(--oc-spacing-5);
+  gap: var(--ui-spacing-5);
 }
 
 .jump {
@@ -55,38 +55,38 @@
   left: 50%;
   bottom: 132px;
   transform: translateX(-50%);
-  box-shadow: var(--oc-shadow-raised);
+  box-shadow: var(--ui-shadow-raised);
 }
 
 .uploads {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: var(--oc-spacing-1);
-  margin: calc(var(--oc-spacing-3) * -1) 0 0;
+  gap: var(--ui-spacing-1);
+  margin: calc(var(--ui-spacing-3) * -1) 0 0;
   padding: 0;
   list-style: none;
 
   li {
     display: inline-flex;
     align-items: center;
-    gap: var(--oc-spacing-2);
-    padding: var(--oc-spacing-1) var(--oc-spacing-3);
-    border: var(--oc-container-border-width) solid var(--oc-border);
-    border-radius: var(--oc-control-radius-md);
-    font-size: var(--oc-font-size-xs);
+    gap: var(--ui-spacing-2);
+    padding: var(--ui-spacing-1) var(--ui-spacing-3);
+    border: var(--ui-container-border-width) solid var(--ui-border);
+    border-radius: var(--ui-control-radius-md);
+    font-size: var(--ui-font-size-xs);
   }
 }
 
 // ---- The open question, docked above the composer --------------------------------------------
 
 .question {
-  margin-bottom: var(--oc-spacing-3);
-  padding: var(--oc-spacing-4);
-  border: var(--oc-container-border-width) solid var(--oc-border);
-  border-radius: var(--oc-containers-radius-level-2);
-  background: var(--oc-card);
-  box-shadow: var(--oc-shadow-raised);
+  margin-bottom: var(--ui-spacing-3);
+  padding: var(--ui-spacing-4);
+  border: var(--ui-container-border-width) solid var(--ui-border);
+  border-radius: var(--ui-containers-radius-level-2);
+  background: var(--ui-card);
+  box-shadow: var(--ui-shadow-raised);
   animation: rise 200ms ease;
 
   @media (prefers-reduced-motion: reduce) {
@@ -104,15 +104,15 @@
 .question-title {
   display: flex;
   align-items: flex-start;
-  gap: var(--oc-spacing-2);
-  margin: 0 0 var(--oc-spacing-3);
-  font-size: var(--oc-font-size-sm);
-  font-weight: var(--oc-font-weight-emphasis);
+  gap: var(--ui-spacing-2);
+  margin: 0 0 var(--ui-spacing-3);
+  font-size: var(--ui-font-size-sm);
+  font-weight: var(--ui-font-weight-emphasis);
 
-  oc-icon {
+  ui-icon {
     flex-shrink: 0;
     margin-top: 1px;
-    color: var(--oc-accent);
+    color: var(--ui-accent);
   }
 }
 
@@ -120,7 +120,7 @@
 .question-docs {
   display: flex;
   flex-direction: column;
-  gap: var(--oc-spacing-2);
+  gap: var(--ui-spacing-2);
   max-height: 220px;
   margin: 0;
   padding: 0;
@@ -131,8 +131,8 @@
 .option {
   display: flex;
   align-items: flex-start;
-  gap: var(--oc-spacing-2);
-  font-size: var(--oc-font-size-sm);
+  gap: var(--ui-spacing-2);
+  font-size: var(--ui-font-size-sm);
   cursor: pointer;
 
   > span {
@@ -143,18 +143,18 @@
 }
 
 .option-detail {
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-xs);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-xs);
 }
 
 .question-docs li {
   display: flex;
   align-items: center;
-  gap: var(--oc-spacing-2);
-  font-size: var(--oc-font-size-sm);
+  gap: var(--ui-spacing-2);
+  font-size: var(--ui-font-size-sm);
 
-  oc-icon {
-    color: var(--oc-muted-foreground);
+  ui-icon {
+    color: var(--ui-muted-foreground);
   }
 }
 
@@ -162,11 +162,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--oc-spacing-3);
-  margin-top: var(--oc-spacing-4);
+  gap: var(--ui-spacing-3);
+  margin-top: var(--ui-spacing-4);
 
   .hint {
-    color: var(--oc-muted-foreground);
-    font-size: var(--oc-font-size-xs);
+    color: var(--ui-muted-foreground);
+    font-size: var(--ui-font-size-xs);
   }
 }

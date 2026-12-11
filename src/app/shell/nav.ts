@@ -1,9 +1,9 @@
-import type { OcIconName } from '@onetrust/onecore/icon';
+import { type UiIconName } from '@ui';
 
 export interface NavLink {
   label: string;
   path: string;
-  icon: OcIconName;
+  icon: UiIconName;
   /** Shows a caret: the item has its own pages (Setup) or opens a secondary menu (Chat). */
   hasMenu?: boolean;
   /** Sub-pages listed under the item when it's expanded (Setup). */
@@ -39,7 +39,7 @@ export const MODULE_LINKS: readonly NavLink[] = [
 
 /**
  * Cross-product workspaces. Chat is not a link: it opens a secondary menu (still to be designed),
- * so it is rendered as a button and has no icon in OneCore's set (its glyph is public/nav/chat.svg).
+ * so it is rendered as a button and has no matching icon in the UI kit (its glyph is public/nav/chat.svg).
  */
 export const WORKSPACE_LINKS: readonly NavLink[] = [
   { label: 'Search', path: '/search', icon: 'magnifying-glass' },

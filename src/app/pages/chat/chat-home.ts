@@ -1,20 +1,24 @@
 import { Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  OcAssistantActions,
-  OcAssistantComposer,
-  OcAssistantInput,
-  OcAssistantSubmit,
-  OcAssistantSuggestion,
-  OcAssistantThread,
-} from '@onetrust/onecore/assistant';
-import { OcBadge, type OcBadgeColor } from '@onetrust/onecore/badge';
-import { OcButton } from '@onetrust/onecore/button';
-import { OcIcon } from '@onetrust/onecore/icon';
-import { OcIconButton } from '@onetrust/onecore/icon-button';
-import { OcProgress } from '@onetrust/onecore/progress';
-import { OcTabButton, OcTabList, OcTabPanel, OcTabs } from '@onetrust/onecore/tabs';
-import { OcTextarea } from '@onetrust/onecore/textarea';
+  UiAssistantActions,
+  UiAssistantComposer,
+  UiAssistantInput,
+  UiAssistantSubmit,
+  UiAssistantSuggestion,
+  UiAssistantThread,
+  UiBadge,
+  type UiBadgeColor,
+  UiButton,
+  UiIcon,
+  UiIconButton,
+  UiProgress,
+  UiTabButton,
+  UiTabList,
+  UiTabPanel,
+  UiTabs,
+  UiTextarea,
+} from '@ui';
 import {
   AGENT_NAME,
   HANDLED_EVENTS,
@@ -29,35 +33,35 @@ import { SIGNED_IN_USER } from '../../data/meridian';
 
 const VISIBLE_TASKS = 3;
 
-const OPEN_STATE: Record<OpenItemState, { label: string; color: OcBadgeColor }> = {
+const OPEN_STATE: Record<OpenItemState, { label: string; color: UiBadgeColor }> = {
   'new-reply': { label: 'New reply', color: 'info' },
   'needs-you': { label: 'Needs you', color: 'warning' },
   'in-progress': { label: 'In progress', color: 'purple' },
 };
 
-// Chat home (/chat, opened by Chat in the main menu): the Privacy Agent's start screen. Layout follows the AI Governance "Corie"
+// Chat home (/chat, opened by Chat in the main menu): the Privacy Agent's start screen. Layout follows a common AI assistant
 // home: greeting, composer, shortcuts, then tabs of work waiting on the user.
 // The main action, here and in the first task card, is finishing the Privacy Agent setup.
 @Component({
   selector: 'app-chat-home',
   imports: [
     RouterLink,
-    OcAssistantThread,
-    OcAssistantComposer,
-    OcAssistantInput,
-    OcAssistantActions,
-    OcAssistantSubmit,
-    OcAssistantSuggestion,
-    OcBadge,
-    OcButton,
-    OcIcon,
-    OcIconButton,
-    OcProgress,
-    OcTabs,
-    OcTabList,
-    OcTabButton,
-    OcTabPanel,
-    OcTextarea,
+    UiAssistantThread,
+    UiAssistantComposer,
+    UiAssistantInput,
+    UiAssistantActions,
+    UiAssistantSubmit,
+    UiAssistantSuggestion,
+    UiBadge,
+    UiButton,
+    UiIcon,
+    UiIconButton,
+    UiProgress,
+    UiTabs,
+    UiTabList,
+    UiTabButton,
+    UiTabPanel,
+    UiTextarea,
   ],
   templateUrl: './chat-home.html',
   styleUrl: './chat-home.scss',
@@ -100,7 +104,7 @@ export class ChatHome {
   protected openShortcut(s: Shortcut): void {
     if (s.link) this.router.navigateByUrl(s.link);
     this.armed.set(s.launch ? s : null);
-    // A shortcut with its own prompt fills the composer with it. (oc-assistant-suggestion shows its
+    // A shortcut with its own prompt fills the composer with it. (ui-assistant-suggestion shows its
     // suggestion as the chip label, so the chip keeps the short label and the prompt is set here.)
     if (s.prompt) {
       const input = this.promptInput().nativeElement;

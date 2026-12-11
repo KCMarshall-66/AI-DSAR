@@ -1,7 +1,7 @@
-import type { OcIconName } from '@onetrust/onecore/icon';
+import { type UiIconName } from '@ui';
 
 // Content for the Chat home page (/chat): the Privacy Agent's start screen. The layout follows the
-// OneTrust AI Governance "Corie" home; every prompt, task and event here is a DSAR equivalent, using
+// AI assistant home screen pattern; every prompt, task and event here is a DSAR equivalent, using
 // the Meridian Brands requests from docs/v0-reference.md.
 
 export const AGENT_NAME = 'Privacy Agent';
@@ -76,7 +76,7 @@ export interface PriorityTask {
   priority: TaskPriority;
   body: string;
   kind: string;
-  icon: OcIconName;
+  icon: UiIconName;
   waiting: string;
   action: string;
   link: string;
@@ -145,7 +145,7 @@ export interface OpenItem {
   state: OpenItemState;
   body: string;
   kind: string;
-  icon: OcIconName;
+  icon: UiIconName;
   ready: string;
   link: string;
   /** Percent complete, shown as a progress bar. */

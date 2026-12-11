@@ -1,35 +1,38 @@
-# AI-assisted DSAR prototype on OneCore
+# AI-assisted DSAR prototype (portfolio version)
 
 Angular 21 prototype (standalone components, zoneless, SCSS, Vitest) for AI-assisted Data Subject
-Access Request (DSAR) handling, built on OneTrust's OneCore design system (`@onetrust/onecore`,
-pinned to 1.0.1, with `@angular/cdk` 21.1.6; OneCore brings its own `ng-primitives`, so don't add
-it to `package.json`).
+Access Request (DSAR) handling, branded as the generic product "Privacy Hub". This is a standalone
+portfolio copy: it has no proprietary dependencies and installs from public npm only. Screens use
+the small in-repo UI kit in `src/app/ui/` (see "UI kit" below).
 
 The starting point is an earlier prototype made in v0 (React/Next.js). Its screens are rebuilt here
-with OneCore components; its code is a reference, not something to copy in.
+with the UI kit; its code is a reference, not something to copy in.
 
 ## Run
 
-- `npm start -- --port 4300` → http://localhost:4300 (4300 so it can run beside the RoPA OneCore
-  app on 4200). The `.claude/launch.json` entry `ai-dsar-onecore` does this.
+- `npm start -- --port 4300` → http://localhost:4300. The `.claude/launch.json` entry `ai-dsar`
+  does this.
 - `npm run build`, `npm test`
-- Install with npm 11 (`npx npm@11 install`). npm 10.8 crashes with an `edgesOut` error on this
-  dependency tree.
-- `@onetrust/onecore` comes from OneTrust Nexus (configured in `~/.npmrc`) and is not on public
-  npm, so hosts without Nexus access (for example Vercel) cannot install it.
+- Install with `npm ci` (or `npm install`). The repo's `.npmrc` pins the public registry
+  (https://registry.npmjs.org/) so a company registry in `~/.npmrc` is not used, and every
+  `resolved` URL in `package-lock.json` must point there.
 
 ## Deploy
 
-`npm run deploy:preview` or `npm run deploy` (production). Each runs `vercel build` locally, where
-Nexus is reachable, then uploads with `vercel deploy --prebuilt`.
-- Vercel project: onetrustpmux-v0/ai-dsar-onecore, set to Node 24.x in the project settings.
-  Production: https://ai-dsar-onecore.vercel.app (public; no Vercel sign-in needed).
-- The GitHub repo is deliberately not connected, so pushing to GitHub does not deploy. A
-  Vercel-side build would fail without Nexus.
+`npm run deploy:preview` or `npm run deploy` (production) run `vercel build` locally, then upload
+with `vercel deploy --prebuilt`. `vercel.json` sets `npm ci` and `npm run build`, so a Vercel-side
+build from GitHub also works now that nothing comes from a private registry; connect a Vercel
+project of your own if you want one.
 - `vercel.json` rewrites every path to `index.html` so deep links work.
-- Preview deployments sit behind Vercel Authentication, so viewers sign in to Vercel. `vercel curl <path>
-  --deployment <url>` checks one from the command line.
-- `.vercel/` and `.env*` (the Vercel OIDC token) are git-ignored.
+- `.vercel/` and `.env*` are git-ignored.
+
+## Brand
+
+- Name and module label: `src/app/brand.ts` (`BRAND`). The sidebar wordmark is a shield mark plus
+  `BRAND.name`; the browser tab title is in `src/index.html`; the favicon is `public/favicon.svg`.
+- Colours: `--ui-primary` and the `--ui-accent` pair in `src/styles/_tokens.scss`. The sidebar
+  gradient is `--app-nav-gradient` in `src/app/shell/app-shell.scss`.
+- The mock tenant, Meridian Brands, and its people are fictional.
 
 ## Screens
 
@@ -41,7 +44,7 @@ Mock tenant data lives in `src/app/data/meridian.ts`. Built so far:
   groups "Privacy Rights: DSAR" and "Workspaces", a user block, and a collapse toggle; plus the
   tenant top bar. Setup opens `/setup` and expands its sub-pages beneath it (`SETUP_LINKS`: Web
   forms, Workflows, Integrations, Response templates, Subtask templates, Redaction preferences, all
-  placeholders under `/setup/…`); it stays expanded on any `/setup` page. The sidebar sets `data-mode="dark"`, so it uses dark-mode `--oc-*` tokens. Its
+  placeholders under `/setup/…`); it stays expanded on any `/setup` page. The sidebar sets `data-mode="dark"`, so it uses dark-mode `--ui-*` tokens. Its
   links are in `shell/nav.ts`. Chat opens the Chat workspace menu (Figma node 467:17316: back,
   New chat, All chats, and the recent chats): the two menus sit on a track that
   slides left, while the header and user block stay put. Clicking Chat (or New chat) opens `/chat`. Any
@@ -49,13 +52,11 @@ Mock tenant data lives in `src/app/data/meridian.ts`. Built so far:
   `{ chatMenu: true }` (Setup's "Start with privacy agent" uses it, so `/setup/agent` opens with the
   Chat menu; the state survives reload). The menu lists pinned chats, then the three most recent,
   from `CHAT_THREADS` in `src/app/data/chats.ts`; the pinned Privacy Agent setup chat links to
-  `/setup/agent`. Figma assets with no OneCore icon (logo, chat glyph, activity dots, user chevron) are
+  `/setup/agent`. Figma assets with no UI kit icon (chat glyph, activity dots, user chevron) are
   in `public/nav/`. Routes without a page render `pages/placeholder.ts`.
 - `/setup`: Setup landing (agent-led or manual setup, program overview, configurations).
-- `/setup/agent`: Privacy Agent setup, laid out like the AI-assisted RoPA authoring page
-  (https://ai-ropa-corie-onecore.vercel.app/ai-assisted-ropa): page header, then a narrow chat
-  (30%) beside a wide workflow draft artifact (70%, `workflow-draft.ts`).
-  - The agent's turns are scripted in `STAGES` and streamed with `[ocStream]`.
+- `/setup/agent`: Privacy Agent setup, laid out as a page header, then a narrow chat (30%) beside a wide workflow draft artifact (70%, `workflow-draft.ts`).
+  - The agent's turns are scripted in `STAGES` and streamed with `[uiStream]`.
   - Each stage asks one question in a card docked above the composer: regulations in scope,
     documents, playbook rules, intake agents, systems. Every option starts selected. Typing a
     message accepts the current choices.
@@ -79,19 +80,18 @@ Mock tenant data lives in `src/app/data/meridian.ts`. Built so far:
     - Request-type colours follow the Figma legend (`FLOW_TYPE_COLORS`).
   - When done, the draft is "Ready for review". There's no footer button.
   - Workflow data is in `src/app/data/workflow-draft.ts`, with steps that match the v0 flow chart.
-- `/setup/workflows`: Setup › Workflows, laid out like the OneTrust DSAR Workflows list
-  (https://qa.1trust.app/dsar/workflows, sign-in needed):
+- `/setup/workflows`: Setup › Workflows, laid out like a typical enterprise DSAR workflows list:
   - header with Create workflow and a "…" menu (Import)
-  - two dismissible `oc-alert` notices: a Privacy Agent one (before setup it links to `/setup/agent`;
+  - two dismissible `ui-alert` notices: a Privacy Agent one (before setup it links to `/setup/agent`;
     once the agent has drafted workflows it says so and filters to them) and new workflow templates
-  - an `oc-data-grid` with a view menu (My workflows / Privacy Agent drafts / Drafts / Activated),
+  - an `ui-data-grid` with a view menu (My workflows / Privacy Agent drafts / Drafts / Activated),
     search, column menu, header filters on Status and the people columns, and 20 rows a page
   The regulation templates are in `src/app/data/workflows.ts`. When the agent setup finishes it
   publishes one draft workflow per request type through `AgentWorkflows`
   (`src/app/data/agent-workflows.ts`, kept in localStorage); they're listed first, tagged Privacy
   Agent, and open `/setup/agent`. The setup chat then shows a "View workflows" card.
 - `/chat`: Chat home, the Privacy Agent's start screen, opened by Chat in the main menu. Its layout
-  follows the AI Governance "Corie" home (https://rod-aig-uat.vercel.app/rod/aig/ai-gov/corie/, right-hand content only):
+  follows a common AI assistant home screen:
   - greeting
   - composer (the scope bar under it, with All requests, All sources and Prompt library, was removed
     on 2026-11-24; its options are still in `chat-home.ts` data)
@@ -102,12 +102,11 @@ Mock tenant data lives in `src/app/data/meridian.ts`. Built so far:
   simulated request naming the regulations, documents, rules, intake agents and systems the demo
   builds the workflow from); sending it opens `/setup/agent` with router state
   `{ chatMenu: true, prompt }`, where the prompt is the first message and the agent's first reply
-  answers it. `oc-assistant-suggestion` always shows its `suggestion` as the chip label, so that
+  answers it. `ui-assistant-suggestion` always shows its `suggestion` as the chip label, so that
   chip keeps the short label and `openShortcut()` writes the prompt into the textarea. The first
   task card links straight to `/setup/agent`. Any other prompt opens `/chats/new`, a placeholder.
 
-- `/chats`: All chats, laid out like the AI Governance "Corie" chats list
-  (https://rod-aig-uat.vercel.app/rod/aig/ai-gov/corie/chats/, right-hand content only):
+- `/chats`: All chats, laid out like a common AI assistant chats list:
   - breadcrumb and title, with a count of chats and new replies
   - search, an All / New replies / Pinned filter, and a sort menu
   - one row per DSAR chat, showing its opening question, artifact and last activity
@@ -121,41 +120,35 @@ Mock tenant data lives in `src/app/data/meridian.ts`. Built so far:
   - Needs attention queue (with filter chips) beside Requests over time, a stacked monthly
     chart with a jurisdiction/source breakdown
   - pipeline, deadlines and team workload
-  - an "Assigned to me" `oc-data-grid`
+  - an "Assigned to me" `ui-data-grid`
   - setup health, recent activity and saved views
 
   The data is in `src/app/data/command-center.ts`. The filters change only their labels.
   Request-type chart colours are fixed (Access blue, Deletion pink, Opt-out yellow, Correction
-  purple, from `--oc-supportive-*`). That order passed the dataviz colour-blind validator; keep it.
+  purple, from `--ui-supportive-*`). That order passed the dataviz colour-blind validator; keep it.
 
 Not built yet: `/setup/flow`, `/intake`, `/requests/4207` (+ `/subtask`,
 `/redaction`), `/report` (page images are in `public/report-pages/`). The v0 `/dashboard` is now `/command-center`.
 
-## OneCore
+## UI kit
 
-- Docs ship in the package: `npx onecore list`, `npx onecore docs <component>`,
-  `npx onecore rules`. The `onecore` MCP server in `.mcp.json` serves the same docs. Guides are
-  on the hosted Storybook (for example the Angular setup guide at
-  https://onecore.1trust.app/iframe.html?id=guides-engineers-angular-setup--docs&viewMode=docs).
-- Upgrade with `npx onecore upgrade-guide`: bump the version, install with npm 11, then run
-  `npx ng update @onetrust/onecore --migrate-only --from=<old> --to=<new> --allow-dirty` (plain
-  `ng update` would install with npm 10.8). Work through `onecore-upgrade-report.md`, then delete it.
-- Import from per-component entry points (`@onetrust/onecore/button`), never the package root.
-- Foundation styles load in `src/styles.scss` with `@use '@onetrust/onecore/foundation/styles' as oc`
-  and `@include oc.base` on `html`.
-- Icons are tree-shaken: register each one in `provideOcIcons` in `src/app/app.config.ts`, importing
-  from `@onetrust/onecore/icon`. An unregistered icon renders nothing. In buttons, put the icon in
-  `slot="leading"` or `slot="trailing"`.
-- Style with `--oc-*` tokens only, including font weights (`--oc-font-weight-emphasis`, not `500`).
-  `--oc-muted` is dark; for light surfaces use `--oc-secondary` or `--oc-secondary-light-hover`.
-- Since 1.0 OneCore has `oc-data-grid` (tables), `oc-tabs`, `oc-drawer`, `oc-stepper`,
-  `oc-breadcrumbs`, `oc-alert` and `oc-toast`: use them for the remaining screens. It still has no
-  side nav or page header component; those are native HTML styled with tokens (`src/app/shell/`).
-- If the dev server logs `NG0203: inputFunction() can only be used within an injection context`
-  right after a new OneCore entry point is first imported, Vite re-bundled its deps mid-session;
-  reload the page (or stop the server and delete `.angular/cache`).
-- AI conversation UI: `oc-assistant-*` components, with `[ocStream]` (needs
-  `provideChoreography()`, already registered).
+`src/app/ui/` holds the app's own components (it replaced a proprietary design system that this
+copy cannot install). Import everything from `@ui` (a path alias in `tsconfig.json`).
+- Components: `ui-button` / `ui-icon-button` (variants primary, secondary, tertiary, accent,
+  destructive), `ui-icon`, `ui-badge`, `ui-tag`, `ui-status`, `ui-avatar`, `ui-progress`,
+  `ui-skeleton`, `ui-alert`, `ui-card` (+ header, title, description, content, footer),
+  `ui-breadcrumbs`, `ui-tabs`, `ui-toggle-button-group`, `button[ui-checkbox]`, `ui-input`,
+  `textarea[ui-textarea]`, menus (`[uiMenuTrigger]`, `ui-menu`, `ui-menu-item`, radio and checkbox
+  items, built on `@angular/cdk/menu`), `ui-data-grid` with `createGrid()` (sort, search, select
+  filters, column visibility, paging), the `ui-assistant-*` conversation pieces and `[uiStream]`.
+- Icons are Lucide (`lucide` package). Map a name to a Lucide icon in `ICONS` in `ui/icon.ts`
+  before using it; an unknown name renders nothing and logs an error in dev. In buttons, put the
+  icon in `slot="leading"` or `slot="trailing"`.
+- Tokens: style with `--ui-*` custom properties only (`src/styles/_tokens.scss`), including font
+  weights (`--ui-font-weight-emphasis`, not `500`). `[data-mode="dark"]` switches a subtree to
+  the dark values. `--ui-muted` is dark; for light surfaces use `--ui-secondary` or
+  `--ui-secondary-light-hover`.
+- Font: Inter, self-hosted from `@fontsource-variable/inter` (loaded in `angular.json` styles).
 
 ## Git
 

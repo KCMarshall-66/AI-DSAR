@@ -1,23 +1,24 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OcBadge } from '@onetrust/onecore/badge';
-import { OcButton } from '@onetrust/onecore/button';
 import {
-  OcCard,
-  OcCardContent,
-  OcCardDescription,
-  OcCardFooter,
-  OcCardHeader,
-  OcCardTitle,
-} from '@onetrust/onecore/card';
-import { OcIcon, type OcIconName } from '@onetrust/onecore/icon';
-import { OcStatus } from '@onetrust/onecore/status';
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiCardContent,
+  UiCardDescription,
+  UiCardFooter,
+  UiCardHeader,
+  UiCardTitle,
+  UiIcon,
+  type UiIconName,
+  UiStatus,
+} from '@ui';
 import { PageHeader } from '../../shell/page-header';
 
 interface Configuration {
   name: string;
   detail: string;
-  icon: OcIconName;
+  icon: UiIconName;
 }
 
 // Setup landing (v0 step 1): choose agent-led or manual setup.
@@ -25,16 +26,16 @@ interface Configuration {
   selector: 'app-setup',
   imports: [
     RouterLink,
-    OcBadge,
-    OcButton,
-    OcCard,
-    OcCardHeader,
-    OcCardTitle,
-    OcCardDescription,
-    OcCardContent,
-    OcCardFooter,
-    OcIcon,
-    OcStatus,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiCardHeader,
+    UiCardTitle,
+    UiCardDescription,
+    UiCardContent,
+    UiCardFooter,
+    UiIcon,
+    UiStatus,
     PageHeader,
   ],
   templateUrl: './setup.html',

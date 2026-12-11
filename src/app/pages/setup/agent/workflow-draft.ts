@@ -1,13 +1,13 @@
 import { afterNextRender, Component, computed, effect, ElementRef, inject, Injector, input, signal } from '@angular/core';
-import { OcBadge } from '@onetrust/onecore/badge';
-import { OcIcon } from '@onetrust/onecore/icon';
-import { OcProgress } from '@onetrust/onecore/progress';
-import { OcSkeleton } from '@onetrust/onecore/skeleton';
-import { OcTag } from '@onetrust/onecore/tag';
 import {
-  OcToggleButtonGroup,
-  OcToggleButtonGroupItem,
-} from '@onetrust/onecore/toggle-button-group';
+  UiBadge,
+  UiIcon,
+  UiProgress,
+  UiSkeleton,
+  UiTag,
+  UiToggleButtonGroup,
+  UiToggleButtonGroupItem,
+} from '@ui';
 import { COMPANY_PROFILE, INTAKE_AGENTS, type UploadedDoc } from '../../../data/meridian';
 import {
   DRAFT_SECTIONS,
@@ -44,7 +44,7 @@ interface PathStep {
 // is highlighted (and scrolled into view) while it updates.
 @Component({
   selector: 'app-workflow-draft',
-  imports: [FlowChart, OcBadge, OcIcon, OcProgress, OcSkeleton, OcTag, OcToggleButtonGroup, OcToggleButtonGroupItem],
+  imports: [FlowChart, UiBadge, UiIcon, UiProgress, UiSkeleton, UiTag, UiToggleButtonGroup, UiToggleButtonGroupItem],
   templateUrl: './workflow-draft.html',
   styleUrl: './workflow-draft.scss',
 })
