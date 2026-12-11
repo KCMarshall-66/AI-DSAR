@@ -114,18 +114,27 @@ Mock tenant data lives in `src/app/data/meridian.ts`. Built so far:
 
   Chats live in `src/app/data/chats.ts`. Rows open `/chats/<id>` (a placeholder); the pinned
   setup chat opens `/setup/agent`.
-- `/command-center`: the privacy leader's home, laid out from Kevin's research-based spec:
-  - global filters (date range, organization, request type, jurisdiction)
-  - KPI health snapshot
-  - Needs attention queue (with filter chips) beside Requests over time, a stacked monthly
-    chart with a jurisdiction/source breakdown
-  - pipeline, deadlines and team workload
-  - an "Assigned to me" `ui-data-grid`
-  - setup health, recent activity and saved views
+- `/command-center`: the Request Queue home, matched to the earlier version of this prototype
+  (layout and behaviour only; rebuilt with the UI kit and palette):
+  - a dismissible SLA warning with View all, and a page header
+  - four KPI cards; each card or its "Ask Privacy Agent" opens a `ui-dialog` with a scripted
+    Privacy Agent chat (`kpi-chat.ts`): an intro, then suggested actions as chips, each used once
+  - Request Types (`donut-chart.ts`), SLA Performance, and Jurisdiction & Regulations with
+    Quick Actions (the quick actions do nothing yet)
+  - Platform pulse (`platform-pulse.ts`): dots coloured by request type flow from the intake
+    channels through Intake → Verify identity → Collect data → Review & respond → Delivered and
+    out to the delivery methods; stage counts tick up and Latest events logs arrivals and
+    deliveries. Pause/Resume; reduced motion leaves it paused. Clicking a stage opens a
+    `ui-drawer` (`stage-details.ts`); Verify identity is the slow stage, and its "See why" drawer
+    filters waiting requests by cause and runs suggested fixes, which log to Latest events.
+  - the Request Queue `ui-data-grid`: saved views (by type, Assigned to me, Due within 5 days,
+    Urgent), Add filter (Jurisdiction, Status, Assignee, with counts and chips), search, column
+    menu (Assignee hidden at first), refresh, CSV download, row selection with bulk Assign, a row
+    menu (Open request, Assign to me), sorted by SLA, 10 rows a page. Assignments change only the
+    local list; request links go to `/requests/<n>` (not built).
 
-  The data is in `src/app/data/command-center.ts`. The filters change only their labels.
-  Request-type chart colours are fixed (Access blue, Deletion pink, Opt-out yellow, Correction
-  purple, from `--ui-supportive-*`). That order passed the dataviz colour-blind validator; keep it.
+  The data is in `src/app/data/command-center.ts`. Request-type colours are fixed (`TYPE_COLORS`:
+  Access blue, Erasure pink, Portability yellow, Rectification purple, from `--ui-supportive-*`).
 
 Not built yet: `/setup/flow`, `/intake`, `/requests/4207` (+ `/subtask`,
 `/redaction`), `/report` (page images are in `public/report-pages/`). The v0 `/dashboard` is now `/command-center`.
@@ -140,7 +149,10 @@ copy cannot install). Import everything from `@ui` (a path alias in `tsconfig.js
   `ui-breadcrumbs`, `ui-tabs`, `ui-toggle-button-group`, `button[ui-checkbox]`, `ui-input`,
   `textarea[ui-textarea]`, menus (`[uiMenuTrigger]`, `ui-menu`, `ui-menu-item`, radio and checkbox
   items, built on `@angular/cdk/menu`), `ui-data-grid` with `createGrid()` (sort, search, select
-  filters, column visibility, paging), the `ui-assistant-*` conversation pieces and `[uiStream]`.
+  filters, column visibility, paging, row selection with `ui-data-grid-bulk-bar`,
+  `ui-data-grid-filter-bar`, CSV download), dialogs and drawers (`[uiDialogTrigger]` with a
+  template holding `ui-dialog` or `ui-drawer`, built on `@angular/cdk/dialog`), the
+  `ui-assistant-*` conversation pieces and `[uiStream]`.
 - Icons are Lucide (`lucide` package). Map a name to a Lucide icon in `ICONS` in `ui/icon.ts`
   before using it; an unknown name renders nothing and logs an error in dev. In buttons, put the
   icon in `slot="leading"` or `slot="trailing"`.

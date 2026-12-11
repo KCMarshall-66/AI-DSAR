@@ -8,4 +8,5 @@ export * from './data-grid';
 export * from './display';
 export * from './icon';
 export * from './menu';
+export * from './overlay';
 export * from './stream';
