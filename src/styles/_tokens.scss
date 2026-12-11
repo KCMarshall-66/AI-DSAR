@@ -3,31 +3,33 @@
 @mixin light {
   color-scheme: light;
 
-  // Surfaces and text
-  --ui-background: #ffffff;
-  --ui-foreground: #0f172a;
+  // Surfaces and text. Palette (docs/color-palette.png): sage green #A8B5A2, deep olive
+  // #5E6B55, soft cream #F2EFEA. Text and muted text are olive-tinted charcoals that keep at
+  // least 4.5:1 contrast on cream and white.
+  --ui-background: #f2efea;
+  --ui-foreground: #262b22;
   --ui-card: #ffffff;
-  --ui-muted: #1e293b;
-  --ui-muted-foreground: #64748b;
-  --ui-secondary: #f1f5f9;
-  --ui-secondary-light-hover: #f8fafc;
-  --ui-secondary-hover: #e2e8f0;
-  --ui-border: #e2e8f0;
-  --ui-border-strong: #cbd5e1;
-  --ui-border-popover: #e2e8f0;
-  --ui-item-hover: #f1f5f9;
-  --ui-item-active: #e0e7ff;
-  --ui-ring: #6366f1;
+  --ui-muted: #2f362b;
+  --ui-muted-foreground: #62675b;
+  --ui-secondary: #f2efea;
+  --ui-secondary-light-hover: #f7f5f1;
+  --ui-secondary-hover: #e6e2da;
+  --ui-border: #e3dfd6;
+  --ui-border-strong: #cfcac0;
+  --ui-border-popover: #e3dfd6;
+  --ui-item-hover: #efece6;
+  --ui-item-active: #e3e8df;
+  --ui-ring: #7a8870;
 
-  // Brand
-  --ui-primary: #4338ca;
-  --ui-primary-hover: #3730a3;
+  // Brand: deep olive (white text on it is 5.7:1), with sage for tints
+  --ui-primary: #5e6b55;
+  --ui-primary-hover: #4b5644;
   --ui-primary-foreground: #ffffff;
-  --ui-accent: #6d28d9;
+  --ui-accent: #5e6b55;
   --ui-accent-foreground: #ffffff;
-  --ui-accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  --ui-accent-gradient-hover: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
-  --ui-accent-subtle: #ede9fe;
+  --ui-accent-gradient: linear-gradient(135deg, #5e6b55 0%, #4b5644 100%);
+  --ui-accent-gradient-hover: linear-gradient(135deg, #4b5644 0%, #3d4637 100%);
+  --ui-accent-subtle: #e3e8df;
 
   // Status
   --ui-destructive: #dc2626;
@@ -60,24 +62,26 @@
 }
 
 @mixin dark {
+  // Deep olive surfaces, cream text, sage highlights
   color-scheme: dark;
-  --ui-background: #0f172a;
-  --ui-foreground: #f1f5f9;
-  --ui-card: #1e293b;
-  --ui-muted: #334155;
-  --ui-muted-foreground: #94a3b8;
-  --ui-secondary: #1e293b;
-  --ui-secondary-light-hover: #1e293b;
-  --ui-secondary-hover: #334155;
-  --ui-border: #334155;
-  --ui-border-strong: #475569;
-  --ui-border-popover: #1e293b;
-  --ui-item-hover: #1e293b;
-  --ui-item-active: #312e81;
-  --ui-ring: #818cf8;
-  --ui-primary: #6366f1;
-  --ui-primary-hover: #818cf8;
-  --ui-accent-subtle: #2e1065;
+  --ui-background: #2b3127;
+  --ui-foreground: #f2efea;
+  --ui-card: #353c30;
+  --ui-muted: #424a3c;
+  --ui-muted-foreground: #a8b5a2;
+  --ui-secondary: #353c30;
+  --ui-secondary-light-hover: #353c30;
+  --ui-secondary-hover: #424a3c;
+  --ui-border: #424a3c;
+  --ui-border-strong: #56604e;
+  --ui-border-popover: #353c30;
+  --ui-item-hover: #3a4234;
+  --ui-item-active: #5e6b55;
+  --ui-ring: #a8b5a2;
+  --ui-primary: #a8b5a2;
+  --ui-primary-hover: #bcc7b7;
+  --ui-primary-foreground: #262b22;
+  --ui-accent-subtle: #3a4434;
 }
 
 @mixin scale {
