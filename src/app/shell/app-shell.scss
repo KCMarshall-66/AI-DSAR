@@ -7,8 +7,8 @@
 // The sidebar sets data-mode="dark", so every --ui-* token below resolves to its dark value.
 
 .sidebar {
-  // A deep slate-to-indigo wash behind the navigation.
-  --app-nav-gradient: linear-gradient(to bottom, #0b1120, #171a3a 50%, #0b1120);
+  // A deep olive wash behind the navigation.
+  --app-nav-gradient: linear-gradient(to bottom, #262b22, #3a4434 50%, #262b22);
   --app-nav-gap: calc(var(--ui-spacing-1) * 2.5); // 10px between icon and label
 
   display: flex;
