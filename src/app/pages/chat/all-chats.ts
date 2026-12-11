@@ -1,24 +1,23 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { OcBadge } from '@onetrust/onecore/badge';
-import { type OcBreadcrumbItem, OcBreadcrumbs } from '@onetrust/onecore/breadcrumbs';
-import { OcButton } from '@onetrust/onecore/button';
-import { OcIcon } from '@onetrust/onecore/icon';
-import { OcIconButton } from '@onetrust/onecore/icon-button';
-import { OcInput } from '@onetrust/onecore/input';
 import {
-  OcMenu,
-  OcMenuItem,
-  OcMenuItemRadio,
-  OcMenuRadioGroup,
-  OcMenuTrigger,
-} from '@onetrust/onecore/menu';
-import { OcTag } from '@onetrust/onecore/tag';
-import {
-  OcToggleButtonGroup,
-  OcToggleButtonGroupItem,
-} from '@onetrust/onecore/toggle-button-group';
+  UiBadge,
+  type UiBreadcrumbItem,
+  UiBreadcrumbs,
+  UiButton,
+  UiIcon,
+  UiIconButton,
+  UiInput,
+  UiMenu,
+  UiMenuItem,
+  UiMenuItemRadio,
+  UiMenuRadioGroup,
+  UiMenuTrigger,
+  UiTag,
+  UiToggleButtonGroup,
+  UiToggleButtonGroupItem,
+} from '@ui';
 import { AGENT_NAME } from '../../data/chat-home';
 import { CHATS, type ChatRecord } from '../../data/chats';
 
@@ -31,8 +30,8 @@ const SORTS: readonly { value: ChatSort; label: string }[] = [
   { value: 'title', label: 'Title A–Z' },
 ];
 
-// All chats (/chats): every Privacy Agent chat in the DSAR module. Layout follows the AI Governance
-// "Corie" chats list: breadcrumb and title, search with All / New replies / Pinned and a sort
+// All chats (/chats): every Privacy Agent chat in the DSAR module. Layout follows a common
+// assistant chats list: breadcrumb and title, search with All / New replies / Pinned and a sort
 // menu, then one row per chat with its opening question, the artifact it produced and when it
 // was last active. Pin and delete only change this page's local list.
 @Component({
@@ -40,20 +39,20 @@ const SORTS: readonly { value: ChatSort; label: string }[] = [
   imports: [
     FormsModule,
     RouterLink,
-    OcBadge,
-    OcBreadcrumbs,
-    OcButton,
-    OcIcon,
-    OcIconButton,
-    OcInput,
-    OcMenu,
-    OcMenuItem,
-    OcMenuItemRadio,
-    OcMenuRadioGroup,
-    OcMenuTrigger,
-    OcTag,
-    OcToggleButtonGroup,
-    OcToggleButtonGroupItem,
+    UiBadge,
+    UiBreadcrumbs,
+    UiButton,
+    UiIcon,
+    UiIconButton,
+    UiInput,
+    UiMenu,
+    UiMenuItem,
+    UiMenuItemRadio,
+    UiMenuRadioGroup,
+    UiMenuTrigger,
+    UiTag,
+    UiToggleButtonGroup,
+    UiToggleButtonGroupItem,
   ],
   templateUrl: './all-chats.html',
   styleUrl: './all-chats.scss',
@@ -61,7 +60,7 @@ const SORTS: readonly { value: ChatSort; label: string }[] = [
 export class AllChats {
   private readonly router = inject(Router);
 
-  protected readonly breadcrumbs: readonly OcBreadcrumbItem[] = [
+  protected readonly breadcrumbs: readonly UiBreadcrumbItem[] = [
     { label: 'Chat' },
     { label: 'All chats' },
   ];
@@ -102,7 +101,7 @@ export class AllChats {
     return c.link ?? `/chats/${c.id}`;
   }
 
-  protected onCrumb(item: OcBreadcrumbItem): void {
+  protected onCrumb(item: UiBreadcrumbItem): void {
     if (item.label === 'Chat') this.router.navigateByUrl('/chat');
   }
 

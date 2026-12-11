@@ -1,4 +1,4 @@
-import type { OcIconName } from '@onetrust/onecore/icon';
+import { type UiIconName } from '@ui';
 
 // Mock data for the Command center home (/command-center). Figures are for the last 30 days of the
 // Meridian Brands program; request IDs and people match docs/v0-reference.md. Everything here is
@@ -116,7 +116,7 @@ export type AttentionKind =
   | 'duplicate'
   | 'integration';
 
-export const ATTENTION_KINDS: Record<AttentionKind, { label: string; icon: OcIconName }> = {
+export const ATTENTION_KINDS: Record<AttentionKind, { label: string; icon: UiIconName }> = {
   overdue: { label: 'Overdue', icon: 'triangle-exclamation' },
   'due-soon': { label: 'Due within 48 hours', icon: 'clock-nine' },
   unassigned: { label: 'Unassigned', icon: 'user' },
@@ -401,7 +401,7 @@ export const SETUP_HEALTH: readonly SetupMetric[] = [
 
 export interface ActivityEvent {
   time: string;
-  icon: OcIconName;
+  icon: UiIconName;
   text: string;
   who: string;
 }

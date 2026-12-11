@@ -6,15 +6,15 @@
     </p>
   </div>
   <div class="head-actions">
-    <oc-badge size="sm" [color]="status().color">{{ status().label }}</oc-badge>
-    <oc-toggle-button-group aria-label="View" [value]="[view()]" (valueChange)="setView($event)">
-      <button oc-toggle-button-group-item value="draft">
-        <oc-icon name="list-check" size="sm" /> Workflow draft
+    <ui-badge size="sm" [color]="status().color">{{ status().label }}</ui-badge>
+    <ui-toggle-button-group aria-label="View" [value]="[view()]" (valueChange)="setView($event)">
+      <button ui-toggle-button-group-item value="draft">
+        <ui-icon name="list-check" size="sm" /> Workflow draft
       </button>
-      <button oc-toggle-button-group-item value="flow">
-        <oc-icon name="sitemap" size="sm" /> Flow chart
+      <button ui-toggle-button-group-item value="flow">
+        <ui-icon name="sitemap" size="sm" /> Flow chart
       </button>
-    </oc-toggle-button-group>
+    </ui-toggle-button-group>
   </div>
 </div>
 
@@ -48,7 +48,7 @@
       <span><strong>Completeness</strong> {{ done() }} of {{ sections.length }} sections</span>
       <span>{{ pct() }}%</span>
     </div>
-    <oc-progress size="sm" label="Workflow draft completeness" [value]="done()" [max]="sections.length" />
+    <ui-progress size="sm" label="Workflow draft completeness" [value]="done()" [max]="sections.length" />
   </div>
 
   <ol class="sections">
@@ -62,14 +62,14 @@
         <div class="section-head">
           <span class="num" [class.done]="filled(sec.id)">
             @if (filled(sec.id)) {
-              <oc-icon name="check" size="xs" />
+              <ui-icon name="check" size="xs" />
             } @else {
               {{ i + 1 }}
             }
           </span>
           <h3>{{ sec.title }}</h3>
           @if (updating() === sec.id) {
-            <oc-badge size="sm" color="purple"><oc-icon name="ai-sparkles" size="xs" /> Updating</oc-badge>
+            <ui-badge size="sm" color="purple"><ui-icon name="ai-sparkles" size="xs" /> Updating</ui-badge>
           }
         </div>
 
@@ -105,7 +105,7 @@
                 <ul class="docs">
                   @for (d of state().documents; track d.name) {
                     <li>
-                      <oc-icon [name]="d.kind === 'pdf' ? 'file-pdf' : 'file-lines'" size="sm" />
+                      <ui-icon [name]="d.kind === 'pdf' ? 'file-pdf' : 'file-lines'" size="sm" />
                       {{ d.name }}
                     </li>
                   }
@@ -118,7 +118,7 @@
                       <li>
                         <span class="rule-text">{{ r.text }}</span>
                         <span class="rule-where">{{ r.appliesTo }}</span>
-                        <oc-tag size="sm">{{ r.source }}</oc-tag>
+                        <ui-tag size="sm">{{ r.source }}</ui-tag>
                       </li>
                     }
                   </ul>
@@ -161,7 +161,7 @@
                             }
                           </li>
                           @if (!last) {
-                            <li class="arrow" aria-hidden="true"><oc-icon name="arrow-right" size="xs" /></li>
+                            <li class="arrow" aria-hidden="true"><ui-icon name="arrow-right" size="xs" /></li>
                           }
                         }
                       </ol>
@@ -176,8 +176,8 @@
             @if (updating() !== sec.id) {
               <p class="waiting">{{ sec.waitingFor }}</p>
             }
-            <oc-skeleton class="sk-line" />
-            <oc-skeleton class="sk-line short" />
+            <ui-skeleton class="sk-line" />
+            <ui-skeleton class="sk-line short" />
           </div>
         }
       </li>

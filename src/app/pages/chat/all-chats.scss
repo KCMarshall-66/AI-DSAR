@@ -3,40 +3,40 @@
 }
 
 .head {
-  padding: var(--oc-spacing-4) var(--oc-spacing-6) var(--oc-spacing-5);
-  border-bottom: var(--oc-container-border-width) solid var(--oc-border);
+  padding: var(--ui-spacing-4) var(--ui-spacing-6) var(--ui-spacing-5);
+  border-bottom: var(--ui-container-border-width) solid var(--ui-border);
 }
 
 .title-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--oc-spacing-4);
-  margin-top: var(--oc-spacing-4);
+  gap: var(--ui-spacing-4);
+  margin-top: var(--ui-spacing-4);
 
   h1 {
     margin: 0;
-    font-size: var(--oc-font-size-2xl);
-    font-weight: var(--oc-font-weight-emphasis);
+    font-size: var(--ui-font-size-2xl);
+    font-weight: var(--ui-font-weight-emphasis);
   }
 
   p {
-    margin: var(--oc-spacing-1) 0 0;
-    color: var(--oc-muted-foreground);
-    font-size: var(--oc-font-size-sm);
+    margin: var(--ui-spacing-1) 0 0;
+    color: var(--ui-muted-foreground);
+    font-size: var(--ui-font-size-sm);
   }
 }
 
 .body {
-  padding: var(--oc-spacing-4) var(--oc-spacing-6) var(--oc-spacing-8);
+  padding: var(--ui-spacing-4) var(--ui-spacing-6) var(--ui-spacing-8);
 }
 
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--oc-spacing-3);
-  margin-bottom: var(--oc-spacing-4);
+  gap: var(--ui-spacing-3);
+  margin-bottom: var(--ui-spacing-4);
 
   .search {
     width: 280px;
@@ -50,8 +50,8 @@
 .list {
   margin: 0;
   padding: 0;
-  border: var(--oc-container-border-width) solid var(--oc-border);
-  border-radius: var(--oc-containers-radius-level-2);
+  border: var(--ui-container-border-width) solid var(--ui-border);
+  border-radius: var(--ui-containers-radius-level-2);
   list-style: none;
   overflow: hidden;
 }
@@ -60,15 +60,15 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 200px 120px 32px;
   align-items: center;
-  gap: var(--oc-spacing-4);
-  padding: var(--oc-spacing-3) var(--oc-spacing-3) var(--oc-spacing-3) var(--oc-spacing-4);
+  gap: var(--ui-spacing-4);
+  padding: var(--ui-spacing-3) var(--ui-spacing-3) var(--ui-spacing-3) var(--ui-spacing-4);
 
   & + & {
-    border-top: var(--oc-container-border-width) solid var(--oc-secondary);
+    border-top: var(--ui-container-border-width) solid var(--ui-secondary);
   }
 
   &:hover {
-    background: var(--oc-secondary-light-hover);
+    background: var(--ui-secondary-light-hover);
   }
 
   // The actions button shows on hover or keyboard focus, as in the reference.
@@ -86,7 +86,7 @@
 .row-link {
   display: flex;
   flex-direction: column;
-  gap: var(--oc-spacing-1);
+  gap: var(--ui-spacing-1);
   min-width: 0;
   color: inherit;
   text-decoration: none;
@@ -102,9 +102,9 @@
     outline: none;
 
     &::after {
-      outline: 2px solid var(--oc-ring);
+      outline: 2px solid var(--ui-ring);
       outline-offset: -2px;
-      border-radius: var(--oc-containers-radius-level-2);
+      border-radius: var(--ui-containers-radius-level-2);
     }
   }
 }
@@ -123,19 +123,19 @@
 .row-title {
   display: flex;
   align-items: center;
-  gap: var(--oc-spacing-2);
-  font-size: var(--oc-font-size-md);
-  font-weight: var(--oc-font-weight-emphasis);
+  gap: var(--ui-spacing-2);
+  font-size: var(--ui-font-size-md);
+  font-weight: var(--ui-font-weight-emphasis);
 
-  oc-icon {
-    color: var(--oc-muted-foreground);
+  ui-icon {
+    color: var(--ui-muted-foreground);
   }
 }
 
 .row-prompt {
   overflow: hidden;
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-sm);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -143,22 +143,22 @@
 .artifact {
   justify-self: start;
 
-  oc-icon {
-    margin-right: var(--oc-spacing-1);
+  ui-icon {
+    margin-right: var(--ui-spacing-1);
   }
 }
 
 .time {
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-xs);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-xs);
   text-align: right;
   pointer-events: none;
 }
 
 .empty {
-  padding: var(--oc-spacing-8);
-  border: var(--oc-container-border-width) dashed var(--oc-border);
-  border-radius: var(--oc-containers-radius-level-2);
-  color: var(--oc-muted-foreground);
+  padding: var(--ui-spacing-8);
+  border: var(--ui-container-border-width) dashed var(--ui-border);
+  border-radius: var(--ui-containers-radius-level-2);
+  color: var(--ui-muted-foreground);
   text-align: center;
 }

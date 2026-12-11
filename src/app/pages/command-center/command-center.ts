@@ -1,32 +1,28 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OcBadge, type OcBadgeColor } from '@onetrust/onecore/badge';
-import { OcButton } from '@onetrust/onecore/button';
 import {
-  OcCard,
-  OcCardContent,
-  OcCardDescription,
-  OcCardHeader,
-  OcCardTitle,
-} from '@onetrust/onecore/card';
-import {
-  type ColumnDef,
-  createSortedRowModel,
-  injectTable,
-  OcDataGrid,
-  OcDataGridCellDef,
-  rowSortingFeature,
-  sortFn_alphanumeric,
-  sortFn_basic,
-  tableFeatures,
-} from '@onetrust/onecore/data-grid';
-import { OcIcon } from '@onetrust/onecore/icon';
-import { OcMenu, OcMenuItemRadio, OcMenuRadioGroup, OcMenuTrigger } from '@onetrust/onecore/menu';
-import { OcStatus, type OcStatusIntent } from '@onetrust/onecore/status';
-import {
-  OcToggleButtonGroup,
-  OcToggleButtonGroupItem,
-} from '@onetrust/onecore/toggle-button-group';
+  createGrid,
+  UiBadge,
+  type UiBadgeColor,
+  UiButton,
+  UiCard,
+  UiCardContent,
+  UiCardDescription,
+  UiCardHeader,
+  UiCardTitle,
+  UiDataGrid,
+  UiDataGridCellDef,
+  type UiGridColumn,
+  UiIcon,
+  UiMenu,
+  UiMenuItemRadio,
+  UiMenuRadioGroup,
+  UiMenuTrigger,
+  UiStatus,
+  type UiStatusIntent,
+  UiToggleButtonGroup,
+  UiToggleButtonGroupItem,
+} from '@ui';
 import {
   ACTIVITY,
   ATTENTION_KINDS,
@@ -55,7 +51,7 @@ import { PageHeader } from '../../shell/page-header';
 import { type BarListItem, BarList } from './bar-list';
 import { TYPE_COLORS, VolumeChart } from './volume-chart';
 
-const ATTENTION_COLOR: Record<AttentionKind, OcBadgeColor> = {
+const ATTENTION_COLOR: Record<AttentionKind, UiBadgeColor> = {
   overdue: 'destructive',
   'due-soon': 'warning',
   unassigned: 'neutral',
@@ -66,31 +62,25 @@ const ATTENTION_COLOR: Record<AttentionKind, OcBadgeColor> = {
 
 // Deadline buckets use status colours, always alongside their text label.
 const DEADLINE_COLOR: Record<DeadlineStatus, string> = {
-  critical: 'var(--oc-destructive)',
-  warning: 'var(--oc-supportive-orange)',
-  neutral: 'var(--oc-supportive-grey)',
+  critical: 'var(--ui-destructive)',
+  warning: 'var(--ui-supportive-orange)',
+  neutral: 'var(--ui-supportive-grey)',
 };
 
-const SETUP_INTENT: Record<SetupState, { intent: OcStatusIntent; label: string }> = {
+const SETUP_INTENT: Record<SetupState, { intent: UiStatusIntent; label: string }> = {
   ok: { intent: 'success', label: 'Healthy' },
   warning: { intent: 'warning', label: 'Needs attention' },
   error: { intent: 'error', label: 'Failing' },
 };
 
-const features = tableFeatures({
-  rowSortingFeature,
-  sortedRowModel: createSortedRowModel(),
-  sortFns: { alphanumeric: sortFn_alphanumeric, basic: sortFn_basic },
-});
-
-const WORK_COLUMNS: ColumnDef<typeof features, WorkItem, any>[] = [
-  { id: 'id', accessorKey: 'id', header: 'ID' },
-  { id: 'item', accessorKey: 'item', header: 'Item' },
-  { id: 'title', accessorKey: 'title', header: 'Data subject or subtask' },
-  { id: 'type', accessorKey: 'type', header: 'Type' },
-  { id: 'jurisdiction', accessorKey: 'jurisdiction', header: 'Jurisdiction' },
-  { id: 'stage', accessorKey: 'stage', header: 'Stage' },
-  { id: 'due', accessorKey: 'dueIn', header: 'Due', sortFn: 'basic' },
+const WORK_COLUMNS: readonly UiGridColumn<WorkItem>[] = [
+  { id: 'id', header: 'ID', value: (w) => w.id },
+  { id: 'item', header: 'Item', value: (w) => w.item },
+  { id: 'title', header: 'Data subject or subtask', value: (w) => w.title },
+  { id: 'type', header: 'Type', value: (w) => w.type },
+  { id: 'jurisdiction', header: 'Jurisdiction', value: (w) => w.jurisdiction },
+  { id: 'stage', header: 'Stage', value: (w) => w.stage },
+  { id: 'due', header: 'Due', value: (w) => w.dueIn, sort: 'basic' },
 ];
 
 // Command center (/command-center): the privacy leader's home. Top: global filters and the health
@@ -103,23 +93,23 @@ const WORK_COLUMNS: ColumnDef<typeof features, WorkItem, any>[] = [
     PageHeader,
     BarList,
     VolumeChart,
-    OcBadge,
-    OcButton,
-    OcCard,
-    OcCardHeader,
-    OcCardTitle,
-    OcCardDescription,
-    OcCardContent,
-    OcDataGrid,
-    OcDataGridCellDef,
-    OcIcon,
-    OcMenu,
-    OcMenuTrigger,
-    OcMenuRadioGroup,
-    OcMenuItemRadio,
-    OcStatus,
-    OcToggleButtonGroup,
-    OcToggleButtonGroupItem,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiCardHeader,
+    UiCardTitle,
+    UiCardDescription,
+    UiCardContent,
+    UiDataGrid,
+    UiDataGridCellDef,
+    UiIcon,
+    UiMenu,
+    UiMenuTrigger,
+    UiMenuRadioGroup,
+    UiMenuItemRadio,
+    UiStatus,
+    UiToggleButtonGroup,
+    UiToggleButtonGroupItem,
   ],
   templateUrl: './command-center.html',
   styleUrl: './command-center.scss',
@@ -181,13 +171,15 @@ export class CommandCenter {
   }));
 
   // ---- 5. My work and team load
-  protected readonly work = injectTable(() => ({
-    features,
+  protected readonly work = createGrid({
     columns: WORK_COLUMNS,
-    data: MY_WORK as WorkItem[],
-    getRowId: (row: WorkItem) => row.id + row.title,
-  }));
+    data: () => MY_WORK,
+    rowId: (row) => row.id + row.title,
+  });
   protected readonly typeColors = TYPE_COLORS;
+  protected typeColorOf(type: WorkItem['type']): string {
+    return TYPE_COLORS[type];
+  }
   protected readonly teamLoad = TEAM_LOAD;
 
   // ---- 6. Program setup health

@@ -1,23 +1,24 @@
 import { Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  OcAssistantActions,
-  OcAssistantComposer,
-  OcAssistantInput,
-  OcAssistantMessage,
-  OcAssistantScrollToBottom,
-  OcAssistantSubmit,
-  OcAssistantThinking,
-  OcAssistantThread,
-  OcAssistantViewport,
-} from '@onetrust/onecore/assistant';
-import { OcAvatar } from '@onetrust/onecore/avatar';
-import { OcButton } from '@onetrust/onecore/button';
-import { OcCheckbox } from '@onetrust/onecore/checkbox';
-import { OcStreamDirective, type ChoreoState } from '@onetrust/onecore/choreography';
-import { OcIcon } from '@onetrust/onecore/icon';
-import { OcIconButton } from '@onetrust/onecore/icon-button';
-import { OcTextarea } from '@onetrust/onecore/textarea';
+  type StreamState,
+  UiAssistantActions,
+  UiAssistantComposer,
+  UiAssistantInput,
+  UiAssistantMessage,
+  UiAssistantScrollToBottom,
+  UiAssistantSubmit,
+  UiAssistantThinking,
+  UiAssistantThread,
+  UiAssistantViewport,
+  UiAvatar,
+  UiButton,
+  UiCheckbox,
+  UiIcon,
+  UiIconButton,
+  UiStream,
+  UiTextarea,
+} from '@ui';
 import { AgentWorkflows } from '../../../data/agent-workflows';
 import { INTAKE_AGENTS, SETUP_DOCUMENTS, SIGNED_IN_USER, SYSTEMS } from '../../../data/meridian';
 import { type DraftSection, REGULATIONS, WORKFLOW_RULES } from '../../../data/workflow-draft';
@@ -30,7 +31,7 @@ interface Turn {
   text: string;
   /** User turns: show the attached documents under the message. */
   attachments?: boolean;
-  /** Assistant turns: the token source [ocStream] reveals. */
+  /** Assistant turns: the token source [uiStream] reveals. */
   source?: AsyncIterable<string>;
 }
 
@@ -72,7 +73,7 @@ const STAGES: readonly Stage[] = [
   },
   {
     reply:
-      "To fulfil requests I'll work in your systems. Your data map and data flows agree on four. Salesforce, Marketo and Zendesk have OneTrust connectors. The internal warehouse doesn't, so I'll work with its owner, Daniel Okafor.",
+      "To fulfil requests I'll work in your systems. Your data map and data flows agree on four. Salesforce, Marketo and Zendesk have native connectors. The internal warehouse doesn't, so I'll work with its owner, Daniel Okafor.",
     question: 'systems',
   },
   {
@@ -110,22 +111,22 @@ function list(labels: readonly string[]): string {
   selector: 'app-setup-agent',
   imports: [
     RouterLink,
-    OcAssistantThread,
-    OcAssistantViewport,
-    OcAssistantMessage,
-    OcAssistantThinking,
-    OcAssistantScrollToBottom,
-    OcAssistantComposer,
-    OcAssistantInput,
-    OcAssistantActions,
-    OcAssistantSubmit,
-    OcAvatar,
-    OcButton,
-    OcCheckbox,
-    OcIcon,
-    OcIconButton,
-    OcStreamDirective,
-    OcTextarea,
+    UiAssistantThread,
+    UiAssistantViewport,
+    UiAssistantMessage,
+    UiAssistantThinking,
+    UiAssistantScrollToBottom,
+    UiAssistantComposer,
+    UiAssistantInput,
+    UiAssistantActions,
+    UiAssistantSubmit,
+    UiAvatar,
+    UiButton,
+    UiCheckbox,
+    UiIcon,
+    UiIconButton,
+    UiStream,
+    UiTextarea,
     PageHeader,
     WorkflowDraft,
   ],
@@ -140,7 +141,7 @@ export class SetupAgent {
   /** Index of the latest agent stage started. */
   protected readonly stage = signal(-1);
   protected readonly busy = signal(false);
-  protected readonly streamStates = signal<Record<number, ChoreoState>>({});
+  protected readonly streamStates = signal<Record<number, StreamState>>({});
 
   // ---- The workflow draft
   protected readonly draft = signal<DraftState>({
@@ -222,11 +223,11 @@ export class SetupAgent {
     }
   }
 
-  protected streamState(id: number): ChoreoState | undefined {
+  protected streamState(id: number): StreamState | undefined {
     return this.streamStates()[id];
   }
 
-  protected setStreamState(id: number, state: ChoreoState): void {
+  protected setStreamState(id: number, state: StreamState): void {
     this.streamStates.update((s) => ({ ...s, [id]: state }));
   }
 

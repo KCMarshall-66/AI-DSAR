@@ -110,9 +110,9 @@ export interface ConnectedSystem {
 // below are inferred from the rest of the demo (Act 3 asks Daniel in Teams and
 // tracks it in ServiceNow).
 export const SYSTEMS: readonly ConnectedSystem[] = [
-  { name: 'Salesforce', holds: 'Customer records', method: 'OneTrust connector', connector: true },
-  { name: 'Marketo', holds: 'Marketing profiles', method: 'OneTrust connector', connector: true },
-  { name: 'Zendesk', holds: 'Support tickets + transcripts', method: 'OneTrust connector', connector: true },
+  { name: 'Salesforce', holds: 'Customer records', method: 'Native connector', connector: true },
+  { name: 'Marketo', holds: 'Marketing profiles', method: 'Native connector', connector: true },
+  { name: 'Zendesk', holds: 'Support tickets + transcripts', method: 'Native connector', connector: true },
   {
     name: 'Internal warehouse',
     holds: 'Transactions + Alpine Rewards balances',

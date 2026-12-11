@@ -4,46 +4,46 @@
 
 <div class="layout">
   <!-- Conversation (30%) -->
-  <oc-assistant-thread class="thread" label="Privacy Agent setup">
-    <div class="viewport" ocAssistantViewport #viewport="ocAssistantViewport" label="Conversation with the Privacy Agent">
+  <ui-assistant-thread class="thread" label="Privacy Agent setup">
+    <div class="viewport" uiAssistantViewport #viewport="uiAssistantViewport" label="Conversation with the Privacy Agent">
       <div class="turns">
         @for (t of turns(); track t.id) {
           @if (t.from === 'user') {
-            <oc-assistant-message from="user" author="You" [text]="t.text">
-              <oc-avatar slot="avatar" size="sm" [initials]="user.initials" [label]="user.name" [showTooltip]="false" />
-            </oc-assistant-message>
+            <ui-assistant-message from="user" author="You" [text]="t.text">
+              <ui-avatar slot="avatar" size="sm" [initials]="user.initials" [label]="user.name" [showTooltip]="false" />
+            </ui-assistant-message>
             @if (t.attachments) {
               <ul class="uploads" aria-label="Attached documents">
                 @for (d of documents; track d.name) {
                   <li>
-                    <oc-icon [name]="d.kind === 'pdf' ? 'file-pdf' : 'file-lines'" size="sm" />
+                    <ui-icon [name]="d.kind === 'pdf' ? 'file-pdf' : 'file-lines'" size="sm" />
                     {{ d.name }}
                   </li>
                 }
               </ul>
             }
           } @else {
-            <oc-assistant-message from="assistant" author="Privacy Agent">
-              <oc-avatar slot="avatar" size="sm" label="Privacy Agent" [showTooltip]="false">
-                <oc-icon name="ai-sparkles" />
-              </oc-avatar>
+            <ui-assistant-message from="assistant" author="Privacy Agent">
+              <ui-avatar slot="avatar" size="sm" label="Privacy Agent" [showTooltip]="false">
+                <ui-icon name="ai-sparkles" />
+              </ui-avatar>
               @if (streamState(t.id) === 'pending') {
-                <oc-assistant-thinking label="The Privacy Agent is working on a reply" />
+                <ui-assistant-thinking label="The Privacy Agent is working on a reply" />
               }
               <span
-                [ocStream]="t.source!"
+                [uiStream]="t.source!"
                 (streamState)="setStreamState(t.id, $event)"
                 (complete)="onStreamComplete()"
               ></span>
-            </oc-assistant-message>
+            </ui-assistant-message>
           }
         }
       </div>
     </div>
 
     @if (!viewport.atBottom()) {
-      <button oc-icon-button ocAssistantScrollToBottom class="jump" variant="secondary" size="sm" label="Jump to latest">
-        <oc-icon name="chevron-down" />
+      <button ui-icon-button uiAssistantScrollToBottom class="jump" variant="secondary" size="sm" label="Jump to latest">
+        <ui-icon name="chevron-down" />
       </button>
     }
 
@@ -51,7 +51,7 @@
     @if (question(); as q) {
       <section class="question" aria-labelledby="question-title">
         <h2 id="question-title" class="question-title">
-          <oc-icon name="ai-sparkles" size="sm" />
+          <ui-icon name="ai-sparkles" size="sm" />
           {{ questionTitle[q] }}
         </h2>
 
@@ -59,15 +59,15 @@
           <ul class="question-docs">
             @for (d of documents; track d.name) {
               <li>
-                <oc-icon [name]="d.kind === 'pdf' ? 'file-pdf' : 'file-lines'" size="sm" />
+                <ui-icon [name]="d.kind === 'pdf' ? 'file-pdf' : 'file-lines'" size="sm" />
                 {{ d.name }}
               </li>
             }
           </ul>
           <div class="question-actions">
             <span class="hint">Demo: Meridian's four documents</span>
-            <button oc-button size="sm" (click)="answer('documents')">
-              <oc-icon slot="leading" name="paperclip" />
+            <button ui-button size="sm" (click)="answer('documents')">
+              <ui-icon slot="leading" name="paperclip" />
               Attach {{ documents.length }} documents
             </button>
           </div>
@@ -77,7 +77,7 @@
               <li>
                 <label class="option">
                   <button
-                    oc-checkbox
+                    ui-checkbox
                     [checked]="isChecked(q, o.id)"
                     (checkedChange)="toggle(q, o.id, $event)"
                   ></button>
@@ -93,7 +93,7 @@
           </ul>
           <div class="question-actions">
             <span class="hint">{{ count(q) }} of {{ options()[q].length }} selected</span>
-            <button oc-button size="sm" (click)="answer(q)">
+            <button ui-button size="sm" (click)="answer(q)">
               @switch (q) {
                 @case ('scope') { Confirm scope }
                 @case ('rules') { Apply rules }
@@ -110,33 +110,33 @@
     @if (ready()) {
       <section class="question" aria-labelledby="saved-title">
         <p id="saved-title" class="question-title">
-          <oc-icon name="circle-check" size="sm" />
+          <ui-icon name="circle-check" size="sm" />
           {{ savedCount() }} draft workflows saved to Setup › Workflows
         </p>
         <div class="question-actions">
           <span class="hint">One per request type, ready to review and activate</span>
-          <a oc-button size="sm" routerLink="/setup/workflows">View workflows</a>
+          <a ui-button size="sm" routerLink="/setup/workflows">View workflows</a>
         </div>
       </section>
     }
 
-    <oc-assistant-composer label="Message the Privacy Agent" (send)="onSend($event)">
+    <ui-assistant-composer label="Message the Privacy Agent" (send)="onSend($event)">
       <textarea
-        oc-textarea
-        ocAssistantInput
+        ui-textarea
+        uiAssistantInput
         rows="2"
         aria-label="Message"
         [placeholder]="question() ? 'Answer above, or tell the agent what to change…' : 'Ask the Privacy Agent…'"
       ></textarea>
-      <div oc-assistant-actions>
+      <div ui-assistant-actions>
         <span slot="end">
-          <button oc-icon-button ocAssistantSubmit variant="primary" size="sm" label="Send" [disabled]="busy()">
-            <oc-icon name="paper-plane" />
+          <button ui-icon-button uiAssistantSubmit variant="primary" size="sm" label="Send" [disabled]="busy()">
+            <ui-icon name="paper-plane" />
           </button>
         </span>
       </div>
-    </oc-assistant-composer>
-  </oc-assistant-thread>
+    </ui-assistant-composer>
+  </ui-assistant-thread>
 
   <!-- Workflow draft (70%) -->
   <app-workflow-draft class="draft" aria-labelledby="draft-title" [state]="draft()" [updating]="updating()" [changed]="changed()" [ready]="ready()" />

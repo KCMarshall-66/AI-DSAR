@@ -97,10 +97,10 @@ export const DRAFT_SECTIONS: readonly { id: DraftSection; title: string; waiting
 
 /** Request-type colours in the flow chart legend and the draft's lanes (DSR 2026 Figma, node 187:3903). */
 export const FLOW_TYPE_COLORS: Record<RequestType, string> = {
-  'Opt-out': 'var(--oc-supportive-green)',
-  Access: 'var(--oc-supportive-blue)',
-  Deletion: 'var(--oc-supportive-yellow)',
-  Correction: 'var(--oc-supportive-teal)',
+  'Opt-out': 'var(--ui-supportive-green)',
+  Access: 'var(--ui-supportive-blue)',
+  Deletion: 'var(--ui-supportive-yellow)',
+  Correction: 'var(--ui-supportive-teal)',
 };
 
 /** Legend order in the flow chart, top to bottom as the branches are drawn. */

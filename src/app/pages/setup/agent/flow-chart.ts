@@ -12,7 +12,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { OcTag } from '@onetrust/onecore/tag';
+import { UiTag } from '@ui';
 import { INTAKE_AGENTS } from '../../../data/meridian';
 import {
   type DraftSection,
@@ -98,17 +98,17 @@ interface FlowGroup {
 }
 
 const TONE_COLOR: Record<Tone, string> = {
-  endpoint: 'var(--oc-supportive-green)',
-  core: 'var(--oc-supportive-teal)',
+  endpoint: 'var(--ui-supportive-green)',
+  core: 'var(--ui-supportive-teal)',
   'opt-out': FLOW_TYPE_COLORS['Opt-out'],
   access: FLOW_TYPE_COLORS.Access,
-  redact: 'var(--oc-supportive-purple)',
-  signoff: 'var(--oc-supportive-pink)',
+  redact: 'var(--ui-supportive-purple)',
+  signoff: 'var(--ui-supportive-pink)',
   deletion: FLOW_TYPE_COLORS.Deletion,
-  legal: 'var(--oc-supportive-orange)',
+  legal: 'var(--ui-supportive-orange)',
   correction: FLOW_TYPE_COLORS.Correction,
-  gap: 'var(--oc-destructive)',
-  pending: 'var(--oc-secondary)',
+  gap: 'var(--ui-destructive)',
+  pending: 'var(--ui-secondary)',
 };
 
 /** An orthogonal connector with rounded elbows, turning at x = xm. */
@@ -131,7 +131,7 @@ function elbow(x1: number, y1: number, x2: number, y2: number, xm: number): stri
 // the latest answer are highlighted so the user can track what changed.
 @Component({
   selector: 'app-flow-chart',
-  imports: [OcTag],
+  imports: [UiTag],
   templateUrl: './flow-chart.html',
   styleUrl: './flow-chart.scss',
 })

@@ -1,17 +1,17 @@
 <aside class="sidebar" data-mode="dark" [class.collapsed]="collapsed()">
   <div class="header">
     @if (!collapsed()) {
-      <img class="logo" src="nav/onetrust-logo.svg" alt="OneTrust" width="116.508" height="16" />
+      <span class="logo"><span class="logo-mark"><ui-icon name="shield-check" size="sm" /></span>{{ brand.name }}</span>
     }
     <button
-      oc-icon-button
+      ui-icon-button
       variant="tertiary"
       size="sm"
       [label]="collapsed() ? 'Expand navigation' : 'Collapse navigation'"
       [attr.aria-expanded]="!collapsed()"
       (click)="collapsed.set(!collapsed())"
     >
-      <oc-icon [name]="collapsed() ? 'sidebar-left' : 'sidebar-right'" variant="outline" />
+      <ui-icon [name]="collapsed() ? 'sidebar-left' : 'sidebar-right'" variant="outline" />
     </button>
   </div>
 
@@ -21,7 +21,7 @@
     <div class="track" [class.show-chat]="chatOpen()">
       <div class="panel" [inert]="chatOpen()">
         <nav class="group divided" aria-labelledby="nav-module">
-          <p id="nav-module" class="group-label">Privacy Rights: DSAR</p>
+          <p id="nav-module" class="group-label">{{ brand.module }}</p>
           <ul>
             @for (l of moduleLinks; track l.path) {
               <li>
@@ -38,9 +38,9 @@
                     aria-controls="setup-menu"
                     (click)="toggleSetup()"
                   >
-                    <oc-icon [name]="l.icon" variant="outline" />
+                    <ui-icon [name]="l.icon" variant="outline" />
                     <span class="label">{{ l.label }}</span>
-                    <oc-icon class="caret" [class.open]="setupOpen()" name="caret-right" variant="outline" size="lg" />
+                    <ui-icon class="caret" [class.open]="setupOpen()" name="caret-right" variant="outline" size="lg" />
                   </a>
                   @if (setupOpen() && !collapsed()) {
                     <ul id="setup-menu" class="submenu" aria-label="Setup pages">
@@ -66,7 +66,7 @@
                     ariaCurrentWhenActive="page"
                     [attr.title]="collapsed() ? l.label : null"
                   >
-                    <oc-icon [name]="l.icon" variant="outline" />
+                    <ui-icon [name]="l.icon" variant="outline" />
                     <span class="label">{{ l.label }}</span>
                   </a>
                 }
@@ -90,7 +90,7 @@
               >
                 <img class="glyph" src="nav/chat.svg" alt="" width="20" height="20" />
                 <span class="label">Chat</span>
-                <oc-icon class="caret" name="caret-right" variant="outline" size="lg" />
+                <ui-icon class="caret" name="caret-right" variant="outline" size="lg" />
               </button>
             </li>
             @for (l of workspaceLinks; track l.path) {
@@ -102,7 +102,7 @@
                   ariaCurrentWhenActive="page"
                   [attr.title]="collapsed() ? l.label : null"
                 >
-                  <oc-icon [name]="l.icon" variant="outline" />
+                  <ui-icon [name]="l.icon" variant="outline" />
                   <span class="label">{{ l.label }}</span>
                 </a>
               </li>
@@ -122,7 +122,7 @@
                 [attr.title]="collapsed() ? 'Back to main menu' : null"
                 (click)="closeChat()"
               >
-                <oc-icon name="caret-left" variant="outline" size="lg" />
+                <ui-icon name="caret-left" variant="outline" size="lg" />
                 <span class="label">Back to main menu</span>
               </button>
             </li>
@@ -134,7 +134,7 @@
                 ariaCurrentWhenActive="page"
                 [attr.title]="collapsed() ? 'New chat' : null"
               >
-                <oc-icon name="plus" variant="outline" size="lg" />
+                <ui-icon name="plus" variant="outline" size="lg" />
                 <span class="label">New chat</span>
               </a>
             </li>
@@ -158,11 +158,11 @@
           <section class="group" aria-labelledby="nav-chats">
             <div class="group-label chats-label">
               <h2 id="nav-chats">Chats</h2>
-              <button oc-icon-button variant="tertiary" size="xs" label="Search chats">
-                <oc-icon name="magnifying-glass" variant="outline" />
+              <button ui-icon-button variant="tertiary" size="xs" label="Search chats">
+                <ui-icon name="magnifying-glass" variant="outline" />
               </button>
-              <button oc-icon-button variant="tertiary" size="xs" label="Filter chats">
-                <oc-icon name="sliders" variant="outline" />
+              <button ui-icon-button variant="tertiary" size="xs" label="Filter chats">
+                <ui-icon name="sliders" variant="outline" />
               </button>
             </div>
             <ul class="chat-list">
@@ -194,7 +194,7 @@
 
   <div class="user">
     <button class="user-button" type="button" aria-label="Open user menu">
-      <oc-avatar [initials]="user.initials" [label]="user.name" [showTooltip]="false" />
+      <ui-avatar [initials]="user.initials" [label]="user.name" [showTooltip]="false" />
       <span class="user-text">
         <span class="user-name">{{ user.name }}</span>
         <span class="user-meta">{{ user.role }}</span>
@@ -209,26 +209,26 @@
   <header class="topbar">
     <span class="tenant">{{ tenant }}</span>
     <div class="tools">
-      <button oc-icon-button variant="tertiary" size="sm" label="Search">
-        <oc-icon name="magnifying-glass" />
+      <button ui-icon-button variant="tertiary" size="sm" label="Search">
+        <ui-icon name="magnifying-glass" />
       </button>
-      <button oc-button variant="secondary" size="sm">
-        <oc-icon slot="leading" name="ai-sparkles" />
-        Ask Copilot
+      <button ui-button variant="secondary" size="sm">
+        <ui-icon slot="leading" name="ai-sparkles" />
+        Ask AI
       </button>
-      <button oc-icon-button variant="tertiary" size="sm" label="Notifications">
-        <oc-icon name="bell" />
+      <button ui-icon-button variant="tertiary" size="sm" label="Notifications">
+        <ui-icon name="bell" />
       </button>
-      <button oc-button variant="tertiary" size="sm">
+      <button ui-button variant="tertiary" size="sm">
         Privacy Group
-        <oc-icon slot="trailing" name="chevron-down" />
+        <ui-icon slot="trailing" name="chevron-down" />
       </button>
-      <button oc-icon-button variant="tertiary" size="sm" label="Settings">
-        <oc-icon name="gear" />
+      <button ui-icon-button variant="tertiary" size="sm" label="Settings">
+        <ui-icon name="gear" />
       </button>
-      <oc-avatar size="sm" [initials]="user.initials" [label]="user.name" />
-      <button oc-icon-button variant="tertiary" size="sm" label="Help">
-        <oc-icon name="question-circle" />
+      <ui-avatar size="sm" [initials]="user.initials" [label]="user.name" />
+      <button ui-icon-button variant="tertiary" size="sm" label="Help">
+        <ui-icon name="question-circle" />
       </button>
     </div>
   </header>

@@ -1,9 +1,27 @@
-// OneCore foundation: --oc-* tokens (light, dark and Edison themes), Antique Legacy
-// fonts and Sass mixins. oc.base sets the font, text colour and background.
-@use '@onetrust/onecore/foundation/styles' as oc;
+// Foundation: the --ui-* design tokens (src/styles/_tokens.scss), the Inter font and the
+// overlay styles that menus use. tokens.base sets the font, text colour and background.
+@use 'styles/tokens';
 
 html {
-  @include oc.base;
+  @include tokens.base;
+}
+
+// Native textareas inside the UI kit (textarea[ui-textarea]).
+.ui-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ui-foreground);
+  font: inherit;
+  font-size: var(--ui-font-size-md);
+  line-height: var(--ui-line-height-default);
+
+  &::placeholder {
+    color: var(--ui-muted-foreground);
+  }
 }
 
 body {

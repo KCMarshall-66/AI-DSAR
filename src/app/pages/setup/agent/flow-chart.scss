@@ -11,19 +11,19 @@
   flex-wrap: wrap;
   margin: 0;
   padding: 0;
-  border-top: var(--oc-container-border-width) solid var(--oc-secondary);
-  border-bottom: var(--oc-container-border-width) solid var(--oc-secondary);
+  border-top: var(--ui-container-border-width) solid var(--ui-secondary);
+  border-bottom: var(--ui-container-border-width) solid var(--ui-secondary);
   list-style: none;
 
   li {
     display: flex;
     flex: 1 1 180px;
     align-items: center;
-    gap: var(--oc-spacing-3);
-    padding: var(--oc-spacing-2) var(--oc-spacing-3);
-    border-right: var(--oc-container-border-width) solid var(--oc-secondary);
-    font-size: var(--oc-font-size-xs);
-    line-height: var(--oc-line-height-tight);
+    gap: var(--ui-spacing-3);
+    padding: var(--ui-spacing-2) var(--ui-spacing-3);
+    border-right: var(--ui-container-border-width) solid var(--ui-secondary);
+    font-size: var(--ui-font-size-xs);
+    line-height: var(--ui-line-height-tight);
 
     > span:last-child {
       display: flex;
@@ -32,12 +32,12 @@
     }
 
     strong {
-      font-weight: var(--oc-font-weight-emphasis);
+      font-weight: var(--ui-font-weight-emphasis);
       text-transform: uppercase;
     }
 
     span span {
-      color: var(--oc-muted-foreground);
+      color: var(--ui-muted-foreground);
     }
   }
 }
@@ -46,7 +46,7 @@
   flex-shrink: 0;
   align-self: stretch;
   width: 3px;
-  border-radius: var(--oc-control-radius-full);
+  border-radius: var(--ui-control-radius-full);
 }
 
 // ---- Canvas ----------------------------------------------------------------------------------
@@ -55,22 +55,22 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  background: var(--oc-secondary-light-hover);
+  background: var(--ui-secondary-light-hover);
 }
 
 .tools {
   position: absolute;
-  top: var(--oc-spacing-4);
-  left: var(--oc-spacing-4);
+  top: var(--ui-spacing-4);
+  left: var(--ui-spacing-4);
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: var(--oc-spacing-1);
-  padding: var(--oc-spacing-1) var(--oc-spacing-2);
-  border: var(--oc-container-border-width) solid var(--oc-secondary);
-  border-radius: var(--oc-containers-radius-level-2);
-  background: var(--oc-background);
-  box-shadow: var(--oc-shadow-raised);
+  gap: var(--ui-spacing-1);
+  padding: var(--ui-spacing-1) var(--ui-spacing-2);
+  border: var(--ui-container-border-width) solid var(--ui-secondary);
+  border-radius: var(--ui-containers-radius-level-2);
+  background: var(--ui-background);
+  box-shadow: var(--ui-shadow-raised);
 
   button {
     display: inline-grid;
@@ -78,25 +78,25 @@
     width: 24px;
     height: 24px;
     border: 0;
-    border-radius: var(--oc-control-radius-sm);
+    border-radius: var(--ui-control-radius-sm);
     background: none;
     cursor: pointer;
 
     &:hover,
     &[aria-pressed='true'] {
-      background: var(--oc-secondary);
+      background: var(--ui-secondary);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--oc-ring);
+      outline: 2px solid var(--ui-ring);
     }
   }
 
   .pct {
     min-width: 3.2em;
-    color: var(--oc-muted-foreground);
-    font-size: var(--oc-font-size-xs);
-    font-weight: var(--oc-font-weight-emphasis);
+    color: var(--ui-muted-foreground);
+    font-size: var(--ui-font-size-xs);
+    font-weight: var(--ui-font-weight-emphasis);
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
@@ -104,8 +104,8 @@
   .divider {
     width: 1px;
     height: 18px;
-    margin: 0 var(--oc-spacing-1);
-    background: var(--oc-secondary);
+    margin: 0 var(--ui-spacing-1);
+    background: var(--ui-secondary);
   }
 }
 
@@ -121,21 +121,21 @@
     }
   }
 
-  right: var(--oc-spacing-4);
-  bottom: var(--oc-spacing-4);
+  right: var(--ui-spacing-4);
+  bottom: var(--ui-spacing-4);
   z-index: 2;
   margin: 0;
-  padding: var(--oc-spacing-1) var(--oc-spacing-3);
-  border-radius: var(--oc-control-radius-full);
-  background: var(--oc-background);
-  box-shadow: var(--oc-shadow-raised);
-  color: var(--oc-muted-foreground);
-  font-size: var(--oc-font-size-xs);
+  padding: var(--ui-spacing-1) var(--ui-spacing-3);
+  border-radius: var(--ui-control-radius-full);
+  background: var(--ui-background);
+  box-shadow: var(--ui-shadow-raised);
+  color: var(--ui-muted-foreground);
+  font-size: var(--ui-font-size-xs);
 
   strong {
-    margin-right: var(--oc-spacing-1);
-    color: var(--oc-foreground);
-    font-weight: var(--oc-font-weight-emphasis);
+    margin-right: var(--ui-spacing-1);
+    color: var(--ui-foreground);
+    font-weight: var(--ui-font-weight-emphasis);
   }
 }
 
@@ -167,8 +167,8 @@
 
 .group {
   position: absolute;
-  border-radius: var(--oc-containers-radius-level-2);
-  background: var(--oc-secondary);
+  border-radius: var(--ui-containers-radius-level-2);
+  background: var(--ui-secondary);
 }
 
 .edges {
@@ -178,7 +178,7 @@
 
   path {
     fill: none;
-    stroke: var(--oc-foreground);
+    stroke: var(--ui-foreground);
     stroke-width: 1.25;
 
     // Connectors to a confirmed node draw in just before the node springs in.
@@ -200,7 +200,7 @@
   width: 96px; // edges start at the label's right edge
   translate: 0 -50%;
 
-  oc-tag {
+  ui-tag {
     flex: 1;
     justify-content: center;
   }
@@ -212,31 +212,31 @@
   position: absolute;
   box-sizing: border-box;
   display: flex;
-  border: var(--oc-container-border-width) solid var(--oc-secondary);
+  border: var(--ui-container-border-width) solid var(--ui-secondary);
   border-radius: 7px;
-  background: var(--oc-background);
-  font-size: var(--oc-font-size-xs);
-  line-height: var(--oc-line-height-tight);
+  background: var(--ui-background);
+  font-size: var(--ui-font-size-xs);
+  line-height: var(--ui-line-height-tight);
   transition:
     box-shadow 200ms ease,
     border-color 200ms ease;
 
   &[data-tone='pending'] {
     border-style: dashed;
-    border-color: var(--oc-border);
-    color: var(--oc-muted-foreground);
+    border-color: var(--ui-border);
+    color: var(--ui-muted-foreground);
   }
 
   &[data-tone='gap'] {
     border-style: dashed;
-    border-color: var(--oc-destructive);
-    color: var(--oc-destructive);
+    border-color: var(--ui-destructive);
+    color: var(--ui-destructive);
   }
 
   // Track changes: nodes from the latest answer.
   &.changed {
-    border-color: var(--oc-accent);
-    box-shadow: 0 0 0 2px var(--oc-accent);
+    border-color: var(--ui-accent);
+    box-shadow: 0 0 0 2px var(--ui-accent);
   }
 
   // While an answer is applied, its nodes wait as faint ghosts…
@@ -271,7 +271,7 @@
 
 @keyframes pulse {
   to {
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--oc-accent) 25%, transparent);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--ui-accent) 25%, transparent);
   }
 }
 
@@ -309,15 +309,15 @@
   justify-content: center;
   gap: 2px;
   min-width: 0;
-  padding: 0 var(--oc-spacing-3) 0 var(--oc-spacing-2);
+  padding: 0 var(--ui-spacing-3) 0 var(--ui-spacing-2);
 
   strong {
-    font-weight: var(--oc-font-weight-emphasis);
+    font-weight: var(--ui-font-weight-emphasis);
   }
 
   span {
     overflow: hidden;
-    color: var(--oc-muted-foreground);
+    color: var(--ui-muted-foreground);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -329,7 +329,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--oc-foreground);
+  background: var(--ui-foreground);
   translate: -50% -50%;
 
   &.in {
@@ -347,11 +347,11 @@
   top: -10px;
   right: 8px;
   padding: 1px 6px;
-  border-radius: var(--oc-control-radius-full);
-  background: var(--oc-accent);
-  color: var(--oc-accent-foreground);
+  border-radius: var(--ui-control-radius-full);
+  background: var(--ui-accent);
+  color: var(--ui-accent-foreground);
   font-size: 10px;
-  font-weight: var(--oc-font-weight-emphasis);
+  font-weight: var(--ui-font-weight-emphasis);
 }
 
 @keyframes flag-in {
