@@ -55,9 +55,7 @@ Mock tenant data lives in `src/app/data/meridian.ts`. Built so far:
   `/setup/agent`. Figma assets with no UI kit icon (chat glyph, activity dots, user chevron) are
   in `public/nav/`. Routes without a page render `pages/placeholder.ts`.
 - `/setup`: Setup landing (agent-led or manual setup, program overview, configurations).
-- `/setup/agent`: Privacy Agent setup, laid out like the AI-assisted RoPA authoring page
-  page header, then a narrow chat
-  (30%) beside a wide workflow draft artifact (70%, `workflow-draft.ts`).
+- `/setup/agent`: Privacy Agent setup, laid out as a page header, then a narrow chat (30%) beside a wide workflow draft artifact (70%, `workflow-draft.ts`).
   - The agent's turns are scripted in `STAGES` and streamed with `[uiStream]`.
   - Each stage asks one question in a card docked above the composer: regulations in scope,
     documents, playbook rules, intake agents, systems. Every option starts selected. Typing a

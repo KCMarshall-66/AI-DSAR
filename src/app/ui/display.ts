@@ -12,6 +12,7 @@ export type UiBadgeColor =
 export type UiTagColor = 'gray' | 'green' | 'blue' | 'purple' | 'orange' | 'red';
 export type UiStatusIntent = 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
+// Shared by ui-badge and ui-tag; see the note in button.ts on keeping inline styles distinct.
 const PILL = `
   :host {
     box-sizing: border-box;
@@ -42,7 +43,7 @@ const PILL = `
   selector: 'ui-badge',
   template: `<ng-content />`,
   host: { '[attr.data-color]': 'color()', '[attr.data-size]': 'size()' },
-  styles: PILL,
+  styles: PILL + '/* ui-badge */',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiBadge {
@@ -55,11 +56,10 @@ export class UiBadge {
   selector: 'ui-tag',
   template: `<ng-content select="[slot=leading]" /><ng-content />`,
   host: { '[attr.data-color]': 'color()', '[attr.data-size]': 'size()' },
-  styles: [
-    PILL,
+  styles:
+    PILL +
     `:host { border-radius: var(--ui-control-radius-sm); font-weight: var(--ui-font-weight-default); }
      :host(:not([data-color])) { border: var(--ui-container-border-width) solid var(--ui-border); background: var(--ui-background); }`,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiTag {

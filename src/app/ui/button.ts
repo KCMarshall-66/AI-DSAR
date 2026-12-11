@@ -3,7 +3,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 export type UiButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'accent' | 'destructive';
 export type UiButtonSize = 'xs' | 'sm' | 'md';
 
-// Shared look for ui-button and ui-icon-button.
+// Shared look for ui-button and ui-icon-button. Each component's styles must be a distinct
+// string: Angular 21.2 leaks a build context for identical inline stylesheets, which keeps
+// `ng build` from exiting.
 const BUTTON_STYLES = `
   :host {
     --_h: 36px;
@@ -66,7 +68,7 @@ const BUTTON_STYLES = `
   selector: 'button[ui-button], a[ui-button]',
   template: `<ng-content select="[slot=leading]" /><ng-content /><ng-content select="[slot=trailing]" />`,
   host: { '[attr.data-variant]': 'variant()', '[attr.data-size]': 'size()' },
-  styles: BUTTON_STYLES,
+  styles: BUTTON_STYLES + '/* ui-button */',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiButton {
@@ -84,7 +86,7 @@ export class UiButton {
     '[attr.aria-label]': 'label()',
     '[attr.title]': 'label()',
   },
-  styles: [BUTTON_STYLES, `:host { width: var(--_h); padding: 0; }`],
+  styles: BUTTON_STYLES + `:host { width: var(--_h); padding: 0; }`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiIconButton {

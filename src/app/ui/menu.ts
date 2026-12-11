@@ -61,6 +61,7 @@ export class UiMenuTrigger {}
 })
 export class UiMenu {}
 
+// Shared by the menu items; see the note in button.ts on keeping inline styles distinct.
 const ITEM = `
   :host {
     box-sizing: border-box;
@@ -89,7 +90,7 @@ const ITEM = `
   template: `<ng-content select="[slot=leading]" /><ng-content />`,
   hostDirectives: [{ directive: CdkMenuItem, outputs: ['cdkMenuItemTriggered: triggered'] }],
   host: { type: 'button' },
-  styles: ITEM,
+  styles: ITEM + '/* ui-menu-item */',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiMenuItem {}
@@ -109,7 +110,7 @@ export class UiMenuRadioGroup {
     }</span><ng-content />`,
   hostDirectives: [CdkMenuItemRadio],
   host: { type: 'button' },
-  styles: ITEM,
+  styles: ITEM + '/* ui-menu-item-radio */',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiMenuItemRadio {
@@ -135,7 +136,7 @@ export class UiMenuItemRadio {
     }</span><ng-content />`,
   hostDirectives: [CdkMenuItemCheckbox],
   host: { type: 'button' },
-  styles: ITEM,
+  styles: ITEM + '/* ui-menu-item-checkbox */',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UiMenuItemCheckbox {
