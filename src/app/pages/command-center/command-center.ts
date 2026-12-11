@@ -1,9 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import {
   createGrid,
-  UiBadge,
-  type UiBadgeColor,
+  UiAlert,
   UiButton,
   UiCard,
   UiCardContent,
@@ -11,182 +10,226 @@ import {
   UiCardHeader,
   UiCardTitle,
   UiDataGrid,
+  UiDataGridBulkBar,
   UiDataGridCellDef,
+  UiDataGridColumnMenu,
+  UiDataGridFilterBar,
+  UiDataGridFooter,
+  UiDataGridNoResultsDef,
+  UiDataGridSearch,
+  UiDataGridToolbar,
+  UiDialogPanel,
+  UiDialogTrigger,
   type UiGridColumn,
   UiIcon,
+  UiIconButton,
   UiMenu,
+  UiMenuItem,
   UiMenuItemRadio,
   UiMenuRadioGroup,
   UiMenuTrigger,
+  UiProgress,
   UiStatus,
   type UiStatusIntent,
-  UiToggleButtonGroup,
-  UiToggleButtonGroupItem,
 } from '@ui';
 import {
-  ACTIVITY,
-  ATTENTION_KINDS,
-  type AttentionKind,
-  BY_JURISDICTION,
-  BY_SOURCE,
-  DATE_RANGES,
-  DEADLINE_BUCKETS,
-  type DeadlineStatus,
-  type FilterOption,
+  CURRENT_USER,
   JURISDICTIONS,
   KPIS,
-  MONTHLY_VOLUME,
-  MY_WORK,
-  NEEDS_ATTENTION,
-  ORGANIZATIONS,
-  PIPELINE,
+  QUEUE_VIEWS,
+  QUICK_ACTIONS,
+  type QueueRequest,
   REQUEST_TYPES,
-  SAVED_VIEWS,
-  SETUP_HEALTH,
-  type SetupState,
-  TEAM_LOAD,
-  type WorkItem,
+  REQUESTS,
+  type RequestStatus,
+  type RequestType,
+  SLA,
+  SLA_WARNING,
 } from '../../data/command-center';
 import { PageHeader } from '../../shell/page-header';
-import { type BarListItem, BarList } from './bar-list';
-import { TYPE_COLORS, VolumeChart } from './volume-chart';
+import { DonutChart } from './donut-chart';
+import { KpiChat } from './kpi-chat';
+import { PlatformPulse } from './platform-pulse';
 
-const ATTENTION_COLOR: Record<AttentionKind, UiBadgeColor> = {
-  overdue: 'destructive',
-  'due-soon': 'warning',
-  unassigned: 'neutral',
-  approval: 'info',
-  duplicate: 'purple',
-  integration: 'destructive',
+/** Request-type colours, shared by the donut, the pulse dots and the queue. */
+export const TYPE_COLORS: Record<RequestType, string> = {
+  Access: 'var(--ui-supportive-blue)',
+  Erasure: 'var(--ui-supportive-pink)',
+  Portability: 'var(--ui-supportive-yellow)',
+  Rectification: 'var(--ui-supportive-purple)',
 };
 
-// Deadline buckets use status colours, always alongside their text label.
-const DEADLINE_COLOR: Record<DeadlineStatus, string> = {
-  critical: 'var(--ui-destructive)',
-  warning: 'var(--ui-supportive-orange)',
-  neutral: 'var(--ui-supportive-grey)',
+const STATUS_INTENT: Record<RequestStatus, UiStatusIntent> = {
+  New: 'info',
+  'In Progress': 'neutral',
+  Urgent: 'warning',
 };
 
-const SETUP_INTENT: Record<SetupState, { intent: UiStatusIntent; label: string }> = {
-  ok: { intent: 'success', label: 'Healthy' },
-  warning: { intent: 'warning', label: 'Needs attention' },
-  error: { intent: 'error', label: 'Failing' },
-};
+/** "05/13/2026 01:15 PM": the date received, with a time made up from the request number. */
+function received(r: QueueRequest): string {
+  const [y, m, d] = r.receivedOn.split('-');
+  const n = Number(r.id.split('-')[1]);
+  const hour = 8 + ((n * 7) % 10);
+  const min = String((n * 13) % 60).padStart(2, '0');
+  const h12 = String(((hour + 11) % 12) + 1).padStart(2, '0');
+  return `${m}/${d}/${y} ${h12}:${min} ${hour < 12 ? 'AM' : 'PM'}`;
+}
 
-const WORK_COLUMNS: readonly UiGridColumn<WorkItem>[] = [
-  { id: 'id', header: 'ID', value: (w) => w.id },
-  { id: 'item', header: 'Item', value: (w) => w.item },
-  { id: 'title', header: 'Data subject or subtask', value: (w) => w.title },
-  { id: 'type', header: 'Type', value: (w) => w.type },
-  { id: 'jurisdiction', header: 'Jurisdiction', value: (w) => w.jurisdiction },
-  { id: 'stage', header: 'Stage', value: (w) => w.stage },
-  { id: 'due', header: 'Due', value: (w) => w.dueIn, sort: 'basic' },
+const COLUMNS: readonly UiGridColumn<QueueRequest>[] = [
+  { id: 'actions', header: 'Actions', value: () => '', size: 44, sortable: false, searchable: false, headerHidden: true, hideable: false },
+  { id: 'id', header: 'ID', value: (r) => r.id, size: 100 },
+  { id: 'requester', header: 'Requester', value: (r) => r.requester, minSize: 180, size: 200, rowHeader: true },
+  { id: 'type', header: 'Type', value: (r) => r.type, size: 120, searchable: false },
+  { id: 'jurisdiction', header: 'Jurisdiction', value: (r) => r.jurisdiction, size: 120, searchable: false },
+  { id: 'received', header: 'Received', value: (r) => r.receivedOn, size: 180, sort: 'basic', searchable: false },
+  { id: 'sla', header: 'SLA', value: (r) => r.daysLeft, size: 110, sort: 'basic', searchable: false },
+  { id: 'status', header: 'Status', value: (r) => r.status, size: 120, searchable: false },
+  { id: 'assignee', header: 'Assignee', value: (r) => r.assignee, size: 160 },
 ];
 
-// Command center (/command-center): the privacy leader's home. Top: global filters and the health
-// snapshot. Middle: what needs action (left) and volume (right). Bottom: pipeline and deadlines,
-// my work and team load, program setup health, activity and saved views.
+/**
+ * Command center: the privacy team's request queue home. An SLA warning, KPI cards that open a
+ * Privacy Agent chat, breakdowns by type, SLA and jurisdiction, the live Platform pulse, and the
+ * Request Queue grid with saved views, filters, bulk assign and CSV export.
+ */
 @Component({
   selector: 'app-command-center',
   imports: [
     RouterLink,
     PageHeader,
-    BarList,
-    VolumeChart,
-    UiBadge,
+    DonutChart,
+    KpiChat,
+    PlatformPulse,
+    UiAlert,
     UiButton,
     UiCard,
+    UiCardContent,
+    UiCardDescription,
     UiCardHeader,
     UiCardTitle,
-    UiCardDescription,
-    UiCardContent,
     UiDataGrid,
+    UiDataGridBulkBar,
     UiDataGridCellDef,
+    UiDataGridColumnMenu,
+    UiDataGridFilterBar,
+    UiDataGridFooter,
+    UiDataGridNoResultsDef,
+    UiDataGridSearch,
+    UiDataGridToolbar,
+    UiDialogPanel,
+    UiDialogTrigger,
     UiIcon,
+    UiIconButton,
     UiMenu,
-    UiMenuTrigger,
-    UiMenuRadioGroup,
+    UiMenuItem,
     UiMenuItemRadio,
+    UiMenuRadioGroup,
+    UiMenuTrigger,
+    UiProgress,
     UiStatus,
-    UiToggleButtonGroup,
-    UiToggleButtonGroupItem,
   ],
   templateUrl: './command-center.html',
   styleUrl: './command-center.scss',
 })
 export class CommandCenter {
-  // ---- Global filters (the prototype's figures don't change with them).
-  protected readonly filters = [
-    { id: 'range', icon: 'calendar-days', options: DATE_RANGES, value: signal('30d') },
-    { id: 'org', icon: 'buildings', options: ORGANIZATIONS, value: signal('all') },
-    { id: 'type', icon: 'ticket', options: REQUEST_TYPES, value: signal('all') },
-    { id: 'jurisdiction', icon: 'earth-americas', options: JURISDICTIONS, value: signal('all') },
-  ] as const;
-
-  protected labelOf(options: readonly FilterOption[], value: string): string {
-    return options.find((o) => o.value === value)?.label ?? '';
-  }
-
-  // ---- 1. Health snapshot
+  protected readonly warning = SLA_WARNING;
+  protected readonly showWarning = signal(true);
   protected readonly kpis = KPIS;
 
-  // ---- 2. Needs attention
-  protected readonly attentionKinds = ATTENTION_KINDS;
-  protected readonly attentionColor = ATTENTION_COLOR;
-  protected readonly attentionFilter = signal<AttentionKind | 'all'>('all');
-  protected readonly attention = computed(() => {
-    const f = this.attentionFilter();
-    return f === 'all' ? NEEDS_ATTENTION : NEEDS_ATTENTION.filter((a) => a.kind === f);
-  });
-  protected readonly attentionCounts = computed(() => {
-    const counts = new Map<AttentionKind, number>();
-    for (const a of NEEDS_ATTENTION) counts.set(a.kind, (counts.get(a.kind) ?? 0) + 1);
-    return [...counts.entries()].map(([kind, count]) => ({ kind, count }));
-  });
-  protected readonly attentionTotal = NEEDS_ATTENTION.length;
-
-  // ---- 3. Volume and mix
-  protected readonly monthly = MONTHLY_VOLUME;
-  protected readonly mix = signal<'jurisdiction' | 'source'>('jurisdiction');
-  protected readonly mixItems = computed<readonly BarListItem[]>(() =>
-    this.mix() === 'jurisdiction' ? BY_JURISDICTION : BY_SOURCE,
-  );
-  protected readonly typeShare = computed(() => {
-    const latest = MONTHLY_VOLUME[MONTHLY_VOLUME.length - 1].counts;
-    const total = Object.values(latest).reduce((a, b) => a + b, 0);
-    return (Object.keys(latest) as (keyof typeof latest)[]).map((t) => ({
-      type: t,
-      pct: Math.round((latest[t] / total) * 100),
-      color: TYPE_COLORS[t],
-    }));
-  });
-
-  // ---- 4. Pipeline and deadlines
-  protected readonly pipeline = PIPELINE;
-  protected readonly deadlines: readonly BarListItem[] = DEADLINE_BUCKETS.map((b) => ({
-    label: b.label,
-    value: b.value,
-    color: DEADLINE_COLOR[b.status],
-    note: b.status === 'critical' ? 'Critical' : b.status === 'warning' ? 'Warning' : undefined,
-  }));
-
-  // ---- 5. My work and team load
-  protected readonly work = createGrid({
-    columns: WORK_COLUMNS,
-    data: () => MY_WORK,
-    rowId: (row) => row.id + row.title,
-  });
   protected readonly typeColors = TYPE_COLORS;
-  protected typeColorOf(type: WorkItem['type']): string {
-    return TYPE_COLORS[type];
+  protected readonly requestTypes = REQUEST_TYPES.map((t) => ({ ...t, color: TYPE_COLORS[t.type] }));
+  protected readonly typeSlices = this.requestTypes.map((t) => ({ label: t.label, value: t.count, color: t.color }));
+  protected readonly sla = SLA;
+  protected readonly jurisdictions = JURISDICTIONS;
+  protected readonly quickActions = QUICK_ACTIONS;
+
+  // ---- Request Queue
+
+  protected readonly typeViews = QUEUE_VIEWS.filter((v) => v.group === 'type');
+  protected readonly workViews = QUEUE_VIEWS.filter((v) => v.group === 'work');
+  protected readonly view = signal('all');
+  protected readonly viewLabel = computed(() => QUEUE_VIEWS.find((v) => v.id === this.view())!.label);
+  protected readonly filterColumns = [
+    { id: 'jurisdiction', label: 'Jurisdiction' },
+    { id: 'status', label: 'Status' },
+    { id: 'assignee', label: 'Assignee' },
+  ];
+  protected readonly currentUser = CURRENT_USER;
+  protected readonly assignees = [...new Set(REQUESTS.map((r) => r.assignee))].sort();
+  protected typeColor(r: QueueRequest): string {
+    return TYPE_COLORS[r.type];
   }
-  protected readonly teamLoad = TEAM_LOAD;
+  protected intentOf(r: QueueRequest): UiStatusIntent {
+    return STATUS_INTENT[r.status];
+  }
+  protected readonly received = received;
+  protected readonly loading = signal(false);
 
-  // ---- 6. Program setup health
-  protected readonly setupHealth = SETUP_HEALTH;
-  protected readonly setupIntent = SETUP_INTENT;
+  readonly #requests = signal<QueueRequest[]>(REQUESTS);
+  protected readonly rows = computed(() => {
+    const all = this.#requests();
+    switch (this.view()) {
+      case 'all':
+        return all;
+      case 'mine':
+        return all.filter((r) => r.assignee === CURRENT_USER);
+      case 'due':
+        return all.filter((r) => r.daysLeft <= 5);
+      case 'urgent':
+        return all.filter((r) => r.status === 'Urgent');
+      default:
+        return all.filter((r) => r.type === this.view());
+    }
+  });
 
-  // ---- 7. Activity and shortcuts
-  protected readonly activity = ACTIVITY;
-  protected readonly savedViews = SAVED_VIEWS;
+  protected readonly queue = createGrid({
+    columns: COLUMNS,
+    data: () => this.rows(),
+    rowId: (r) => r.id,
+    pageSize: 10,
+    selectable: true,
+    sort: { id: 'sla', desc: false },
+    hidden: ['assignee'],
+  });
+
+  protected setView(id: string): void {
+    this.view.set(id);
+    this.queue.pageIndex.set(0);
+    this.queue.clearSelection();
+  }
+
+  /** Opens a KPI's chat when the card itself, not its button, is clicked. */
+  protected openFromCard(event: MouseEvent, ask: UiDialogTrigger): void {
+    if (!(event.target as Element).closest('.kpi-ask')) ask.open();
+  }
+
+  protected refresh(): void {
+    this.loading.set(true);
+    setTimeout(() => this.loading.set(false), 800);
+  }
+
+  protected download(): void {
+    this.queue.downloadCsv('request-queue.csv');
+  }
+
+  protected assignOne(id: string, assignee: string): void {
+    this.#requests.update((all) => all.map((r) => (r.id === id ? { ...r, assignee } : r)));
+  }
+
+  /** Assigns every selected request. */
+  protected assignSelected(assignee: string): void {
+    const ids = new Set(this.queue.selectedIds());
+    this.#requests.update((all) => all.map((r) => (ids.has(r.id) ? { ...r, assignee } : r)));
+    this.queue.clearSelection();
+  }
+
+  /** "/requests/4215" for DSR-4215. */
+  protected requestLink(id: string): string[] {
+    return ['/requests', id.split('-')[1]];
+  }
+
+  readonly #router = inject(Router);
+  protected openRequest(id: string): void {
+    void this.#router.navigate(this.requestLink(id));
+  }
 }

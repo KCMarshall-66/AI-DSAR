@@ -59,6 +59,9 @@
   // Elevation
   --ui-shadow-raised: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
   --ui-shadow-floating: 0 10px 30px rgb(15 23 42 / 0.12), 0 2px 6px rgb(15 23 42 / 0.08);
+  --ui-shadow-overlay: 0 24px 64px rgb(15 23 42 / 0.22), 0 4px 12px rgb(15 23 42 / 0.1);
+  // Dims the page behind dialogs and drawers
+  --ui-scrim: rgb(38 43 34 / 0.45);
 }
 
 @mixin dark {

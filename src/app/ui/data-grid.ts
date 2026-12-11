@@ -11,19 +11,20 @@ import {
   signal,
   TemplateRef,
 } from '@angular/core';
-import { UiIconButton } from './button';
+import { UiButton, UiIconButton } from './button';
 import { UiIcon } from './icon';
-import { UiInput } from './controls';
+import { UiCheckbox, UiInput } from './controls';
 import { UiMenu, UiMenuItemCheckbox, UiMenuItemRadio, UiMenuRadioGroup, UiMenuTrigger } from './menu';
 
 // A small client-side data grid: sorting, global search, per-column "select" filters, column
-// visibility and pagination, all held in signals.
+// visibility, row selection and pagination, all held in signals.
 //
 //   readonly grid = createGrid({ columns: COLUMNS, data: () => this.rows(), rowId: (r) => r.id });
 //   <ui-data-grid [grid]="grid" aria-label="…">
 //     <ui-data-grid-toolbar> … <ui-data-grid-search slot="end" /> </ui-data-grid-toolbar>
 //     <ng-template uiDataGridCellDef="name" let-row="row">{{ row.original.name }}</ng-template>
 //     <ng-template uiDataGridNoResultsDef>No matches</ng-template>
+//     <ui-data-grid-bulk-bar> … actions for the selected rows … </ui-data-grid-bulk-bar>
 //     <ui-data-grid-footer [pageSizes]="[20, 50]" />
 //   </ui-data-grid>
 
@@ -45,6 +46,10 @@ export interface UiGridColumn<T> {
   filter?: 'select';
   /** Render the cell as the row's header (th scope=row). */
   rowHeader?: boolean;
+  /** Keep the header for screen readers only (for an actions column). */
+  headerHidden?: boolean;
+  /** List it in the column menu. Default true. */
+  hideable?: boolean;
 }
 
 export interface UiGridRow<T> {
@@ -58,6 +63,12 @@ export interface UiGridOptions<T> {
   rowId: (row: T) => string;
   /** Rows per page; leave out to show every row. */
   pageSize?: number;
+  /** Adds a checkbox column for selecting rows. */
+  selectable?: boolean;
+  /** Initial sort. */
+  sort?: { id: string; desc: boolean };
+  /** Columns hidden at first (the column menu can show them). */
+  hidden?: readonly string[];
 }
 
 type SortState = { id: string; desc: boolean } | null;
@@ -75,12 +86,17 @@ export class UiGrid<T> {
   readonly hidden = signal<ReadonlySet<string>>(new Set());
   readonly pageIndex = signal(0);
   readonly pageSize = signal<number | null>(null);
+  readonly selectable: boolean;
+  readonly selected = signal<ReadonlySet<string>>(new Set());
 
   constructor(o: UiGridOptions<T>) {
     this.columns = o.columns;
     this.#data = o.data;
     this.#rowId = o.rowId;
     this.pageSize.set(o.pageSize ?? null);
+    this.selectable = o.selectable ?? false;
+    this.sort.set(o.sort ?? null);
+    this.hidden.set(new Set(o.hidden ?? []));
   }
 
   readonly visibleColumns = computed(() => this.columns.filter((c) => !this.hidden().has(c.id)));
@@ -90,6 +106,18 @@ export class UiGrid<T> {
     const col = this.columns.find((c) => c.id === id);
     if (!col) return [];
     return [...new Set(this.#data().map((r) => String(col.value(r) ?? '')))].sort(collator.compare);
+  }
+
+  /** A column's distinct values with how many rows have each. */
+  facetCounts(id: string): { value: string; count: number }[] {
+    const col = this.columns.find((c) => c.id === id);
+    if (!col) return [];
+    const counts = new Map<string, number>();
+    for (const r of this.#data()) {
+      const v = String(col.value(r) ?? '');
+      counts.set(v, (counts.get(v) ?? 0) + 1);
+    }
+    return [...counts].sort(([a], [b]) => collator.compare(a, b)).map(([value, count]) => ({ value, count }));
   }
 
   readonly filtered = computed(() => {
@@ -146,6 +174,61 @@ export class UiGrid<T> {
     this.pageIndex.set(0);
   }
 
+  clearFilters(): void {
+    this.filters.set({});
+    this.pageIndex.set(0);
+  }
+
+  /** Selected rows that still match the search and filters. */
+  readonly selectedIds = computed(() => {
+    const sel = this.selected();
+    return this.filtered().map((r) => this.#rowId(r)).filter((id) => sel.has(id));
+  });
+
+  /** 'all', 'some' or 'none' of the rows that match the search and filters. */
+  readonly selectionState = computed(() => {
+    const n = this.selectedIds().length;
+    return n === 0 ? 'none' : n === this.filtered().length ? 'all' : 'some';
+  });
+
+  toggleRow(id: string, on: boolean): void {
+    this.selected.update((s) => {
+      const next = new Set(s);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+
+  /** Selects or clears every row that matches the search and filters, on every page. */
+  toggleAll(on: boolean): void {
+    this.selected.set(on ? new Set(this.filtered().map((r) => this.#rowId(r))) : new Set());
+  }
+
+  clearSelection(): void {
+    this.selected.set(new Set());
+  }
+
+  /** The visible columns of every matching row, sorted, as CSV. */
+  toCsv(): string {
+    const cols = this.visibleColumns();
+    const cell = (v: unknown) => {
+      const t = String(v ?? '');
+      return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+    };
+    return [cols.map((c) => cell(c.header)), ...this.sorted().map((r) => cols.map((c) => cell(c.value(r))))]
+      .map((line) => line.join(','))
+      .join('\n');
+  }
+
+  /** Saves toCsv() as a file. */
+  downloadCsv(filename: string): void {
+    const url = URL.createObjectURL(new Blob([this.toCsv()], { type: 'text/csv' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: filename });
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
   setQuery(q: string): void {
     this.query.set(q);
     this.pageIndex.set(0);
@@ -179,13 +262,24 @@ export class UiDataGridNoResultsDef {
 
 @Component({
   selector: 'ui-data-grid',
-  imports: [NgTemplateOutlet, UiIcon, UiMenu, UiMenuTrigger, UiMenuItemCheckbox],
+  imports: [NgTemplateOutlet, UiIcon, UiMenu, UiMenuTrigger, UiMenuItemCheckbox, UiCheckbox],
   template: `
     <ng-content select="ui-data-grid-toolbar" />
-    <div class="scroller">
+    <ng-content select="ui-data-grid-bulk-bar" />
+    <div class="scroller" [attr.aria-busy]="loading()">
       <table [attr.aria-label]="ariaLabel()" [attr.aria-labelledby]="ariaLabelledby()">
         <thead>
           <tr>
+            @if (grid().selectable) {
+              <th scope="col" class="select">
+                <button
+                  ui-checkbox
+                  [checked]="grid().selectionState() === 'all'"
+                  aria-label="Select all rows"
+                  (checkedChange)="grid().toggleAll(grid().selectionState() !== 'all')"
+                ></button>
+              </th>
+            }
             @for (c of grid().visibleColumns(); track c.id) {
               <th
                 scope="col"
@@ -194,7 +288,9 @@ export class UiDataGridNoResultsDef {
                 [attr.aria-sort]="ariaSort(c.id)"
               >
                 <span class="head">
-                  @if (c.sortable !== false) {
+                  @if (c.headerHidden) {
+                    <span class="visually-hidden">{{ c.header }}</span>
+                  } @else if (c.sortable !== false) {
                     <button type="button" class="sort" (click)="grid().toggleSort(c.id)">
                       {{ c.header }}
                       <span class="arrow" [class.on]="grid().sort()?.id === c.id">
@@ -235,7 +331,17 @@ export class UiDataGridNoResultsDef {
         </thead>
         <tbody>
           @for (row of grid().rows(); track row.id) {
-            <tr>
+            <tr [class.selected]="grid().selected().has(row.id)">
+              @if (grid().selectable) {
+                <td class="select">
+                  <button
+                    ui-checkbox
+                    [checked]="grid().selected().has(row.id)"
+                    [attr.aria-label]="'Select ' + row.id"
+                    (checkedChange)="grid().toggleRow(row.id, $event)"
+                  ></button>
+                </td>
+              }
               @for (c of grid().visibleColumns(); track c.id) {
                 @if (c.rowHeader) {
                   <th scope="row">
@@ -248,7 +354,7 @@ export class UiDataGridNoResultsDef {
             </tr>
           } @empty {
             <tr>
-              <td class="no-results" [attr.colspan]="grid().visibleColumns().length">
+              <td class="no-results" [attr.colspan]="grid().visibleColumns().length + (grid().selectable ? 1 : 0)">
                 @if (noResults(); as nr) {
                   <ng-container *ngTemplateOutlet="nr.template" />
                 } @else {
@@ -280,7 +386,11 @@ export class UiDataGridNoResultsDef {
       border-radius: var(--ui-containers-radius-level-2);
       background: var(--ui-background);
     }
-    .scroller { overflow: auto; }
+    .scroller { overflow: auto; transition: opacity 150ms ease; }
+    .scroller[aria-busy='true'] { opacity: 0.5; pointer-events: none; }
+    th.select, td.select { width: 16px; padding-right: 0; }
+    td.select button, th.select button { vertical-align: middle; }
+    tbody tr.selected > * { background: var(--ui-item-active); }
     table { width: 100%; border-collapse: collapse; font-size: var(--ui-font-size-sm); }
     th, td {
       padding: 10px var(--ui-spacing-3);
@@ -327,6 +437,8 @@ export class UiDataGridNoResultsDef {
 export class UiDataGrid {
   readonly grid = input.required<UiGrid<any>>();
   readonly density = input<'default' | 'compact'>('default');
+  /** Dims the rows while data reloads. */
+  readonly loading = input(false);
   readonly ariaLabel = input<string | undefined>(undefined, { alias: 'aria-label' });
   readonly ariaLabelledby = input<string | undefined>(undefined, { alias: 'aria-labelledby' });
 
@@ -385,7 +497,7 @@ export class UiDataGridSearch {
     </button>
     <ng-template #menu>
       <ui-menu>
-        @for (c of grid().columns; track c.id) {
+        @for (c of hideable(); track c.id) {
           <button
             ui-menu-item-checkbox
             [checked]="!grid().hidden().has(c.id)"
@@ -401,6 +513,7 @@ export class UiDataGridSearch {
 })
 export class UiDataGridColumnMenu {
   protected readonly grid = inject(UiDataGrid).grid;
+  protected readonly hideable = computed(() => this.grid().columns.filter((c) => c.hideable !== false));
 }
 
 @Component({
@@ -475,4 +588,134 @@ export class UiDataGridFooter {
     this.grid().pageSize.set(size);
     this.grid().pageIndex.set(0);
   }
+}
+
+/** Shown in place of nothing while rows are selected: a count, then projected actions. */
+@Component({
+  selector: 'ui-data-grid-bulk-bar',
+  imports: [UiButton],
+  template: `
+    @if (count()) {
+      <span class="count" role="status">{{ count() }} selected</span>
+      <ng-content />
+      <span class="spacer"></span>
+      <button ui-button variant="tertiary" size="sm" (click)="grid().clearSelection()">Clear selection</button>
+    }
+  `,
+  host: { '[class.open]': 'count() > 0' },
+  styles: `
+    :host { display: none; }
+    :host(.open) {
+      display: flex;
+      align-items: center;
+      gap: var(--ui-spacing-3);
+      padding: var(--ui-spacing-2) var(--ui-spacing-3);
+      border-bottom: var(--ui-container-border-width) solid var(--ui-border);
+      background: var(--ui-accent-subtle);
+      font-size: var(--ui-font-size-sm);
+    }
+    .count { font-weight: var(--ui-font-weight-emphasis); }
+    .spacer { flex: 1; }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UiDataGridBulkBar {
+  protected readonly grid = inject(UiDataGrid).grid;
+  protected readonly count = computed(() => this.grid().selectedIds().length);
+}
+
+/**
+ * "Add filter": a menu of each listed column's values, with counts, and a removable chip for
+ * every value in use. Put it in the toolbar: `<ui-data-grid-filter-bar [columns]="…" />`.
+ */
+@Component({
+  selector: 'ui-data-grid-filter-bar',
+  imports: [UiButton, UiIcon, UiMenu, UiMenuTrigger, UiMenuItemCheckbox],
+  template: `
+    <button ui-button variant="tertiary" size="sm" [uiMenuTrigger]="menu">
+      <ui-icon slot="leading" name="plus" size="sm" />Add filter
+    </button>
+    <ng-template #menu>
+      <ui-menu class="filter-menu">
+        @for (col of columns(); track col.id) {
+          <div class="group" role="presentation">{{ col.label }}</div>
+          @for (f of grid().facetCounts(col.id); track f.value) {
+            <button
+              ui-menu-item-checkbox
+              [checked]="grid().filters()[col.id]?.has(f.value) ?? false"
+              (checkedChange)="grid().setFilter(col.id, f.value, $event)"
+            >
+              <span class="value">{{ f.value || '(blank)' }}</span>
+              <span class="n">{{ f.count }}</span>
+            </button>
+          }
+        }
+      </ui-menu>
+    </ng-template>
+    @for (chip of chips(); track chip.key) {
+      <span class="chip">
+        <span class="chip-label">{{ chip.label }}:</span> {{ chip.value }}
+        <button
+          type="button"
+          [attr.aria-label]="'Remove filter ' + chip.label + ' ' + chip.value"
+          (click)="grid().setFilter(chip.id, chip.value, false)"
+        >
+          <ui-icon name="close" size="xs" />
+        </button>
+      </span>
+    }
+    @if (chips().length) {
+      <button ui-button variant="tertiary" size="xs" (click)="grid().clearFilters()">Clear filters</button>
+    }
+  `,
+  styles: `
+    :host { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-spacing-2); }
+    .group {
+      padding: 8px 8px 4px;
+      color: var(--ui-muted-foreground);
+      font-size: var(--ui-font-size-xs);
+      font-weight: var(--ui-font-weight-emphasis);
+    }
+    .value { flex: 1; }
+    .n { min-width: 24px; color: var(--ui-muted-foreground); font-size: var(--ui-font-size-xs); text-align: right; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 26px;
+      padding: 0 4px 0 10px;
+      border: var(--ui-container-border-width) solid var(--ui-border-strong);
+      border-radius: var(--ui-control-radius-full);
+      background: var(--ui-card);
+      font-size: var(--ui-font-size-xs);
+    }
+    .chip-label { color: var(--ui-muted-foreground); }
+    .chip button {
+      display: inline-flex;
+      padding: 3px;
+      border: 0;
+      border-radius: var(--ui-control-radius-full);
+      background: none;
+      color: var(--ui-muted-foreground);
+      cursor: pointer;
+    }
+    .chip button:hover { background: var(--ui-item-hover); color: var(--ui-foreground); }
+    .chip button:focus-visible { outline: 2px solid var(--ui-ring); }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UiDataGridFilterBar {
+  protected readonly grid = inject(UiDataGrid).grid;
+  readonly columns = input.required<readonly { id: string; label: string }[]>();
+
+  protected readonly chips = computed(() =>
+    this.columns().flatMap((col) =>
+      [...(this.grid().filters()[col.id] ?? [])].map((value) => ({
+        key: col.id + ':' + value,
+        id: col.id,
+        label: col.label,
+        value,
+      })),
+    ),
+  );
 }

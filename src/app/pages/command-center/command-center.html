@@ -1,263 +1,216 @@
-<app-page-header title="Command center">
-  <p class="lede">Deadlines, volume and what needs action across your privacy rights program.</p>
-  <a slot="actions" ui-button variant="primary" routerLink="/requests">
-    <ui-icon slot="leading" name="plus" />
-    Create request
-  </a>
+@if (showWarning()) {
+  <div class="warning">
+    <ui-alert intent="warning" [title]="warning.title" [description]="warning.description"
+      (dismissed)="showWarning.set(false)" />
+    <a ui-button variant="tertiary" size="sm" routerLink="/requests">
+      View all <ui-icon slot="trailing" name="arrow-right" size="sm" />
+    </a>
+  </div>
+}
+
+<app-page-header title="Request Queue">
+  <p class="lede">Privacy Rights / DSAR · Subject Access, Erasure, Portability &amp; Rectification</p>
 </app-page-header>
 
 <div class="body">
-  <!-- Global filters -->
-  <div class="filters" role="group" aria-label="Filters">
-    @for (f of filters; track f.id) {
-      <button ui-button variant="secondary" size="sm" [uiMenuTrigger]="menu">
-        <ui-icon slot="leading" [name]="f.icon" />
-        {{ labelOf(f.options, f.value()) }}
-        <ui-icon slot="trailing" name="chevron-down" />
-      </button>
-      <ng-template #menu>
-        <ui-menu>
-          <div uiMenuRadioGroup [value]="f.value()" (valueChange)="f.value.set($event)">
-            @for (o of f.options; track o.value) {
-              <button ui-menu-item-radio [value]="o.value">{{ o.label }}</button>
-            }
-          </div>
-        </ui-menu>
-      </ng-template>
-    }
-    <span class="updated">Updated 2 minutes ago</span>
-  </div>
-
-  <!-- 1. Health snapshot -->
-  <section class="kpis" aria-label="Health snapshot">
-    @for (k of kpis; track k.label) {
-      <div class="kpi">
-        <span class="kpi-label">{{ k.label }}</span>
-        <span class="kpi-value">{{ k.value }}</span>
-        @if (k.parts) {
-          <ul class="kpi-parts">
-            @for (p of k.parts; track p.label) {
-              <li><span>{{ p.label }}</span> <strong>{{ p.value }}</strong></li>
-            }
-          </ul>
-        } @else {
-          <span class="kpi-detail">{{ k.detail }}</span>
-        }
-        @if (k.change) {
-          <span class="kpi-change" [attr.data-trend]="k.trend">
-            @if (k.trend === 'good') {
-              <ui-icon name="circle-check" size="xs" />
-            } @else if (k.trend === 'bad') {
-              <ui-icon name="triangle-exclamation" size="xs" />
-            }
-            {{ k.change }}
+  <section class="stats" aria-label="Summary">
+    @for (k of kpis; track k.id) {
+      <ui-card class="kpi" (click)="openFromCard($event, ask)">
+        <ui-card-content>
+          <span class="kpi-head">
+            <span class="stat-value">{{ k.value }}</span>
+            <ui-icon class="kpi-spark" name="ai-sparkles" />
           </span>
-        }
-      </div>
+          <span class="stat-label">{{ k.label }}</span>
+          <span class="stat-detail">{{ k.detail }}</span>
+          <button ui-button variant="accent" size="sm" class="kpi-ask"
+            [uiDialogTrigger]="kpiChat" #ask="uiDialogTrigger" uiDialogSize="lg"
+            [attr.aria-label]="'Ask the Privacy Agent about ' + k.label">
+            <ui-icon slot="leading" name="ai-sparkles" size="sm" />Ask Privacy Agent
+          </button>
+        </ui-card-content>
+      </ui-card>
+      <ng-template #kpiChat>
+        <ui-dialog [title]="k.label + ' · ' + k.value" [description]="'Privacy Agent · ' + k.detail">
+          <ui-icon slot="title-icon" class="kpi-title-icon" name="ai-sparkles" />
+          <app-kpi-chat [kpi]="k" />
+        </ui-dialog>
+      </ng-template>
     }
   </section>
 
-  <!-- 2. Needs attention (left) and 3. Volume (right) -->
-  <div class="row middle">
-    <ui-card class="attention">
+  <div class="breakdowns">
+    <ui-card>
       <ui-card-header>
-        <ui-card-title>
-          <h2>Needs attention <ui-badge size="sm" color="destructive">{{ attentionTotal }}</ui-badge></h2>
-        </ui-card-title>
-        <ui-card-description>Ordered by deadline risk. Overdue work comes first.</ui-card-description>
+        <ui-card-title><h2>Request Types</h2></ui-card-title>
+        <ui-card-description>Open requests by category</ui-card-description>
       </ui-card-header>
       <ui-card-content>
-        <div class="chips" role="group" aria-label="Filter needs attention">
-          <button
-            class="chip"
-            type="button"
-            [attr.aria-pressed]="attentionFilter() === 'all'"
-            (click)="attentionFilter.set('all')"
-          >
-            All <span>{{ attentionTotal }}</span>
-          </button>
-          @for (c of attentionCounts(); track c.kind) {
-            <button
-              class="chip"
-              type="button"
-              [attr.aria-pressed]="attentionFilter() === c.kind"
-              (click)="attentionFilter.set(c.kind)"
-            >
-              {{ attentionKinds[c.kind].label }} <span>{{ c.count }}</span>
-            </button>
-          }
-        </div>
-        <ul class="queue">
-          @for (a of attention(); track a.ref + a.title) {
+        <app-donut-chart class="donut" [slices]="typeSlices" unit="requests" />
+        <ul class="shares">
+          @for (t of requestTypes; track t.label) {
             <li>
-              <span class="queue-icon" [attr.data-kind]="a.kind">
-                <ui-icon [name]="attentionKinds[a.kind].icon" size="sm" />
+              <span class="share-head">
+                <span><span class="swatch" [style.background]="t.color"></span>{{ t.label }}</span>
+                <strong>{{ t.count }}</strong>
               </span>
-              <div class="queue-body">
-                <div class="queue-top">
-                  <ui-badge size="sm" [color]="attentionColor[a.kind]">
-                    {{ attentionKinds[a.kind].label }}
-                  </ui-badge>
-                  <span class="ref">{{ a.ref }}</span>
-                  <span class="due" [class.late]="a.kind === 'overdue'">{{ a.due }}</span>
-                </div>
-                <h3>{{ a.title }}</h3>
-                <p>{{ a.detail }}</p>
-              </div>
-              <a ui-button variant="secondary" size="sm" [routerLink]="a.link">{{ a.action }}</a>
+              <ui-progress size="sm" class="neutral" [value]="t.pct" [label]="t.label + ' share of open requests'" />
             </li>
           }
         </ul>
       </ui-card-content>
     </ui-card>
 
-    <ui-card class="volume">
+    <ui-card>
       <ui-card-header>
-        <ui-card-title><h2>Requests over time</h2></ui-card-title>
-        <ui-card-description>Monthly, by request type</ui-card-description>
+        <ui-card-title><h2>SLA Performance</h2></ui-card-title>
+        <ui-card-description>This month · {{ sla.completed }} completed</ui-card-description>
       </ui-card-header>
       <ui-card-content>
-        <app-volume-chart [data]="monthly" />
-        <div class="share" aria-label="November mix by request type">
-          @for (s of typeShare(); track s.type) {
-            <span><span class="swatch" [style.background]="s.color"></span>{{ s.type }} {{ s.pct }}%</span>
+        <p class="on-time"><strong>{{ sla.onTimePct }}%</strong> on-time</p>
+        <ui-progress class="good" [value]="sla.onTimePct" label="Requests completed on time" />
+        <p class="split">
+          <span class="good-text">{{ sla.onTime }} on-time</span>
+          <span class="bad-text">{{ sla.overdue }} overdue</span>
+        </p>
+        <hr />
+        <h3>Avg response by type</h3>
+        <dl class="avg">
+          @for (a of sla.avgByType; track a.label) {
+            <div>
+              <dt>{{ a.label }}</dt>
+              <dd>{{ a.value }}</dd>
+            </div>
+          }
+        </dl>
+      </ui-card-content>
+    </ui-card>
+
+    <ui-card class="jurisdiction">
+      <ui-card-header>
+        <ui-card-title><h2>Jurisdiction &amp; Regulations</h2></ui-card-title>
+        <ui-card-description>Open requests by governing regulation</ui-card-description>
+      </ui-card-header>
+      <ui-card-content class="split-content">
+        <ul class="shares">
+          @for (j of jurisdictions; track j.label) {
+            <li>
+              <span class="share-head"><span>{{ j.label }}</span></span>
+              <span class="muted">{{ j.pct }}% · {{ j.count }} requests</span>
+              <ui-progress size="sm" class="neutral" [value]="j.pct" [label]="j.label + ' share of open requests'" />
+            </li>
+          }
+        </ul>
+        <div class="divider" role="separator" aria-orientation="vertical"></div>
+        <div class="actions">
+          <h3>Quick Actions</h3>
+          @for (a of quickActions; track a) {
+            <button ui-button variant="secondary" size="sm">{{ a }}</button>
           }
         </div>
+      </ui-card-content>
+    </ui-card>
 
-        <div class="mix">
-          <div class="mix-head">
-            <h3>Breakdown</h3>
-            <ui-toggle-button-group
-              aria-label="Break down by"
-              [value]="[mix()]"
-              (valueChange)="$event[0] && mix.set($any($event[0]))"
-            >
-              <button ui-toggle-button-group-item value="jurisdiction">Jurisdiction</button>
-              <button ui-toggle-button-group-item value="source">Source</button>
-            </ui-toggle-button-group>
-          </div>
-          <app-bar-list
-            [items]="mixItems()"
-            [label]="mix() === 'jurisdiction' ? 'Requests by jurisdiction' : 'Requests by source'"
-          />
-        </div>
+    <ui-card class="pulse">
+      <ui-card-header>
+        <ui-card-title><h2>Platform pulse</h2></ui-card-title>
+        <ui-card-description>
+          Live activity as requests arrive from data subjects, move through each stage and are delivered
+        </ui-card-description>
+      </ui-card-header>
+      <ui-card-content>
+        <app-platform-pulse [colors]="typeColors" [mix]="requestTypes" />
       </ui-card-content>
     </ui-card>
   </div>
 
-  <!-- 4. Pipeline and deadlines -->
-  <div class="row thirds">
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title><h2>Pipeline</h2></ui-card-title>
-        <ui-card-description>Open requests by workflow stage</ui-card-description>
-      </ui-card-header>
-      <ui-card-content>
-        <app-bar-list [items]="pipeline" label="Open requests by stage" color="var(--ui-supportive-teal)" />
-      </ui-card-content>
-    </ui-card>
-
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title><h2>Deadlines</h2></ui-card-title>
-        <ui-card-description>Open requests by time to legal deadline</ui-card-description>
-      </ui-card-header>
-      <ui-card-content>
-        <app-bar-list [items]="deadlines" label="Open requests by deadline" />
-      </ui-card-content>
-    </ui-card>
-
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title><h2>Team workload</h2></ui-card-title>
-        <ui-card-description>Open requests and subtasks per person</ui-card-description>
-      </ui-card-header>
-      <ui-card-content>
-        <app-bar-list [items]="teamLoad" label="Open items per person" color="var(--ui-supportive-grey)" />
-      </ui-card-content>
-    </ui-card>
-  </div>
-
-  <!-- 5. My work -->
-  <ui-card class="my-work">
+  <ui-card class="queue">
     <ui-card-header>
-      <ui-card-title><h2 id="my-work-title">Assigned to me</h2></ui-card-title>
-      <ui-card-description>Your requests and subtasks. Select a column header to sort.</ui-card-description>
+      <ui-card-title><h2 id="queue-title">Request Queue</h2></ui-card-title>
     </ui-card-header>
     <ui-card-content>
-      <ui-data-grid [grid]="work" aria-labelledby="my-work-title" density="compact">
+      <ui-data-grid [grid]="queue" [loading]="loading()" aria-labelledby="queue-title">
+        <ui-data-grid-toolbar>
+          <div class="toolbar-start">
+            <button ui-button variant="tertiary" size="sm" class="view-menu" [uiMenuTrigger]="viewMenu">
+              <ui-icon slot="leading" name="list" size="sm" />{{ viewLabel() }}
+              <ui-icon slot="trailing" name="chevron-down" size="sm" />
+            </button>
+            <ng-template #viewMenu>
+              <ui-menu>
+                <div uiMenuRadioGroup aria-label="Saved views" [value]="view()" (valueChange)="setView($event)">
+                  @for (v of typeViews; track v.id) {
+                    <button ui-menu-item-radio [value]="v.id">{{ v.label }}</button>
+                  }
+                  <div class="menu-separator" role="separator"></div>
+                  @for (v of workViews; track v.id) {
+                    <button ui-menu-item-radio [value]="v.id">{{ v.label }}</button>
+                  }
+                </div>
+              </ui-menu>
+            </ng-template>
+            <ui-data-grid-filter-bar [columns]="filterColumns" />
+          </div>
+          <div slot="end" class="toolbar-end">
+            <ui-data-grid-search />
+            <ui-data-grid-column-menu />
+            <button ui-icon-button size="sm" label="Refresh" (click)="refresh()"><ui-icon name="refresh" /></button>
+            <button ui-icon-button size="sm" label="Download CSV" (click)="download()"><ui-icon name="download" /></button>
+          </div>
+        </ui-data-grid-toolbar>
+
+        <ui-data-grid-bulk-bar>
+          <button ui-button variant="secondary" size="sm" [uiMenuTrigger]="assignMenu">
+            <ui-icon slot="leading" name="user" size="sm" />Assign
+            <ui-icon slot="trailing" name="chevron-down" size="sm" />
+          </button>
+          <ng-template #assignMenu>
+            <ui-menu>
+              @for (a of assignees; track a) {
+                <button ui-menu-item (triggered)="assignSelected(a)">{{ a }}</button>
+              }
+            </ui-menu>
+          </ng-template>
+        </ui-data-grid-bulk-bar>
+
+        <ng-template uiDataGridCellDef="actions" let-row="row">
+          <button ui-icon-button size="xs" [label]="'Actions for ' + row.original.id" [uiMenuTrigger]="rowMenu">
+            <ui-icon name="ellipsis" size="sm" />
+          </button>
+          <ng-template #rowMenu>
+            <ui-menu>
+              <button ui-menu-item (triggered)="openRequest(row.original.id)">Open request</button>
+              @if (row.original.assignee !== currentUser) {
+                <button ui-menu-item (triggered)="assignOne(row.original.id, currentUser)">Assign to me</button>
+              }
+            </ui-menu>
+          </ng-template>
+        </ng-template>
         <ng-template uiDataGridCellDef="id" let-row="row">
-          <a class="id-link" [routerLink]="['/requests', row.original.id.split('-')[1]]">{{ row.original.id }}</a>
+          <a class="id-link" [routerLink]="requestLink(row.original.id)">{{ row.original.id }}</a>
         </ng-template>
         <ng-template uiDataGridCellDef="type" let-row="row">
-          <span class="type"><span class="swatch" [style.background]="typeColorOf(row.original.type)"></span>{{ row.original.type }}</span>
+          <span class="type-pill">
+            <span class="swatch" [style.background]="typeColor(row.original)"></span>{{ row.original.type }}
+          </span>
         </ng-template>
-        <ng-template uiDataGridCellDef="due" let-row="row">
-          <span [class.late]="row.original.dueIn < 0">{{ row.original.due }}</span>
+        <ng-template uiDataGridCellDef="received" let-row="row">{{ received(row.original) }}</ng-template>
+        <ng-template uiDataGridCellDef="sla" let-row="row">
+          <span class="sla" [class.due]="row.original.daysLeft <= 5">
+            <span class="sla-icon" aria-hidden="true"><ui-icon name="flag" size="xs" /></span>
+            {{ row.original.daysLeft }}d left
+            @if (row.original.daysLeft <= 5) {
+              <span class="visually-hidden">, due within 5 days</span>
+            }
+          </span>
         </ng-template>
+        <ng-template uiDataGridCellDef="status" let-row="row">
+          <ui-status class="status" [intent]="intentOf(row.original)" [label]="row.original.status" />
+        </ng-template>
+        <ng-template uiDataGridNoResultsDef>No requests match. Try another view, filter or search.</ng-template>
+
+        <ui-data-grid-footer [pageSizes]="[10, 25, 50]" />
       </ui-data-grid>
     </ui-card-content>
   </ui-card>
-
-  <!-- 6. Program setup health and 7. Activity and shortcuts -->
-  <div class="row thirds">
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title><h2>Program setup health</h2></ui-card-title>
-        <ui-card-description>For admins. Measures from the Deployment Measures page.</ui-card-description>
-      </ui-card-header>
-      <ui-card-content>
-        <ul class="setup">
-          @for (m of setupHealth; track m.label) {
-            <li>
-              <div>
-                <a [routerLink]="m.link">{{ m.label }}</a>
-                <p>{{ m.detail }}</p>
-              </div>
-              <span class="setup-value">{{ m.value }}</span>
-              <ui-status size="sm" [intent]="setupIntent[m.state].intent" [label]="setupIntent[m.state].label" />
-            </li>
-          }
-        </ul>
-      </ui-card-content>
-    </ui-card>
-
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title><h2>Recent activity</h2></ui-card-title>
-      </ui-card-header>
-      <ui-card-content>
-        <ol class="activity">
-          @for (e of activity; track e.text) {
-            <li>
-              <ui-icon [name]="e.icon" size="sm" />
-              <div>
-                <p>{{ e.text }}</p>
-                <span>{{ e.who }} · {{ e.time }}</span>
-              </div>
-            </li>
-          }
-        </ol>
-      </ui-card-content>
-    </ui-card>
-
-    <ui-card>
-      <ui-card-header>
-        <ui-card-title><h2>Saved views</h2></ui-card-title>
-      </ui-card-header>
-      <ui-card-content>
-        <ul class="views">
-          @for (v of savedViews; track v.label) {
-            <li>
-              <a [routerLink]="v.link">
-                <ui-icon name="filter" size="sm" />
-                <span>{{ v.label }}</span>
-                <strong>{{ v.count }}</strong>
-              </a>
-            </li>
-          }
-        </ul>
-      </ui-card-content>
-    </ui-card>
-  </div>
 </div>
